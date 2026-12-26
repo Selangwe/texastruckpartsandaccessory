@@ -3,7 +3,7 @@
 Storefront for a truck parts yard — OEM take-offs, Ranch Hand bumpers and grille
 guards, wheels, racks and bed accessories. 540 products across 13 categories.
 
-**Production:** https://texastruckpartsandaccessory.vercel.app
+**Production:** https://www.truckpartsandaccessories.us/
 
 ---
 
