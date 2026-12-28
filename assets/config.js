@@ -24,14 +24,15 @@ window.TTP = window.TTP || {};
    declare that preview URL canonical and compete with production for its own
    ranking. A fixed value means every copy points at one address.
 
-   TEMPORARY — this is the Vercel-assigned host. Change it to the custom domain
-   the moment there is one; see the launch checklist in WOO-MAPPING.md §14.
+   This is the custom domain, with www. — the host Vercel serves as primary.
+   The old texastruckpartsandaccessory.vercel.app host still answers, and its
+   pages declare this origin canonical, so the two never compete for ranking.
 
    Local dev note: served from 127.0.0.1:8777, canonicals and og:url will read
-   as the vercel.app domain. That is correct — a canonical is a statement about
+   as the production domain. That is correct — a canonical is a statement about
    where the page truly lives, not about where you happen to be viewing it.
    --------------------------------------------------------------------------- */
-TTP.SITE = "https://texastruckpartsandaccessory.vercel.app";
+TTP.SITE = "https://www.truckpartsandaccessories.us";
 
 /* TODO — NAP audit, still open on the ADDRESS only.
    The phone and email below are confirmed and now used sitewide. The street address

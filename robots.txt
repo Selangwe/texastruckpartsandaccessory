@@ -26,7 +26,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://texastruckpartsandaccessory.vercel.app/sitemap.xml
+Sitemap: https://www.truckpartsandaccessories.us/sitemap.xml
 
 # Internal-only pages. Both are already excluded from the deployment bundle by
 # .vercelignore and return 404; listed here so the intent survives if that
