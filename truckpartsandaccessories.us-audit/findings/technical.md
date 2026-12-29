@@ -20,6 +20,10 @@ Live checks with curl on 2026-12-28/29; code review of the local working copy.
 | Only HSTS set | Added `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`; HSTS `includeSubDomains` |
 | `og-default.jpg` missing site-wide | Created (1200×630) |
 
+## Verified on Vercel preview (2026-12-29)
+Routes, redirects and security headers above all confirmed on the PR #5 preview. `interest-cohort`
+removed from Permissions-Policy afterwards (retired feature; Chrome logged an error for it).
+
 ## Open
 1. **Critical — client-side rendering of 553 of 557 sitemap URLs.** Prerender product and category pages
    at build time (see ACTION-PLAN Phase 1). Until then Google relies on its render queue for every title,

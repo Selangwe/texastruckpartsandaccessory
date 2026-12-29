@@ -4,14 +4,14 @@
 **Scope:** live site (curl) and the local working copy. Scores are for the **working copy**, which includes
 fixes made this session that are not yet deployed.
 
-## SEO Health Score: 56 / 100
+## SEO Health Score: 56 / 100 (55.8 → 56.3 after the schema fixes; still rounds to 56)
 
 | Category | Weight | Score |
 |---|---|---|
 | Technical SEO | 22% | 60 |
 | Content quality | 23% | 45 |
 | On-page SEO | 20% | 55 |
-| Schema / structured data | 10% | 70 |
+| Schema / structured data | 10% | 75 |
 | Performance (CWV, lab estimate) | 10% | 60 |
 | AI search readiness | 10% | 45 |
 | Images | 5% | 75 |
@@ -24,7 +24,7 @@ backlinks **INSUFFICIENT DATA (0/7 factors)**.
 2. Placeholder "Verified buyer" reviews on the homepage.
 3. No Google Business Profile linked.
 4. Returns/warranty page referenced in product data and markup does not exist.
-5. Live site still serves `canonical="__SITE__/shop/"` on every product URL — fixed in the working copy, needs deploying.
+5. Live site still serves `canonical="__SITE__/shop/"` on every product URL — fixed in PR #5 and confirmed on its Vercel preview; needs merging.
 
 ## Top 5 quick wins
 1. Deploy the working copy (fixes canonical, soft 404s, `/cart/` 404, schema errors, missing OG image, security headers).
@@ -41,7 +41,19 @@ backlinks **INSUFFICIENT DATA (0/7 factors)**.
   and areaServed fixed; WebSite node added; email moved to the domain address.
 - `og-default.jpg` created. Header search (keyword + fitment) on every page; `/shop/?q=` search results (noindex).
 
+## Verified on the Vercel preview (PR #5, 2026-12-29)
+- `/cart/` 200; `/cart` → 308 `/cart/`; `/index.html` → 308 `/`.
+- Headers present: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, HSTS `includeSubDomains`.
+- Product raw HTML: no static canonical (the `__SITE__/shop/` bug is gone); script writes it.
+- `truckpartsandaccessories.us-audit/` is 404 — excluded from the deploy.
+- Fixed after the check: `interest-cohort` removed from Permissions-Policy (Chrome logged it as an
+  unrecognised feature); category ItemList order + isPartOf; product shipping now excludes AK/HI.
+- Still expected: unknown product slugs return HTTP 200 (the page sets noindex and redirects in JS);
+  `.html` duplicates return 200 with canonicals.
+
 ## Detail
+- Schema validation — `SCHEMA-REPORT.md`, snippets in `generated-schema.json`
+- Hreflang — `findings/hreflang.md` (none needed: single English/US site)
 - Technical — `findings/technical.md`
 - Schema — `findings/schema.md`
 - Content & on-page & AI readiness — `findings/content.md`
