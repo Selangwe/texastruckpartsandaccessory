@@ -29,7 +29,12 @@ http
     // Mirror the rewrites in vercel.json so pretty permalinks behave the same
     // locally as in production. Without this, /product/<slug>/ 404s here and the
     // canonical URLs look broken in dev while being fine on the deployed site.
-    if (/^\/product\/[^/]+\/?$/.test(rel)) rel = "/product.html";
+    // Vercel serves a real file ahead of a rewrite, so a prerendered page
+    // (build/prerender.js: product/<slug>/index.html etc.) wins over the template.
+    // Do the same here, or dev would only ever show the JS-built version.
+    const dirIndex = rel.endsWith("/") && path.join(ROOT, path.normalize(rel), "index.html");
+    if (dirIndex && dirIndex.startsWith(ROOT) && fs.existsSync(dirIndex)) rel += "index.html";
+    else if (/^\/product\/[^/]+\/?$/.test(rel)) rel = "/product.html";
     else if (/^\/product-category\/[^/]+\/?$/.test(rel)) rel = "/category.html";
     else if (/^\/shop\/?$/.test(rel)) rel = "/category.html";
     else if (/^\/privacy\/?$/.test(rel)) rel = "/privacy.html";

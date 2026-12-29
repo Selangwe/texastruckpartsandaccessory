@@ -4,13 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Shop OEM Truck Parts | Texas Truck Parts — Sugar Land, TX</title>
-<meta name="description" content="Browse OEM take-off and heavy-duty aftermarket truck parts by category and fitment. Filter by year, make, model, color, price and condition. Free shipping to the lower 48." />
+<meta name="description" content="Shop OEM take-off and heavy-duty aftermarket truck parts for Ford, Chevy, GMC and Ram. Filter by year, make and model. Free shipping to the lower 48." />
 <!-- Canonical/robots/OG are rewritten per view by the script at the foot of this
      file. The values here are the unfiltered /shop/ defaults. -->
 <!-- No static canonical / og:url: this file serves /shop/ AND all 13
      /product-category/<slug>/ URLs, so a fixed value is wrong for most of them (it
      used to be the unresolved __SITE__/shop/ on every one). The script below creates
-     them per URL. -->
+     them per URL. build/prerender.js writes shop/index.html and every
+     product-category/<slug>/index.html with those values already in the HTML;
+     this template is the fallback for anything not prerendered. -->
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <meta property="og:title" content="Shop OEM Truck Parts | Texas Truck Parts — Sugar Land, TX" />
 <meta property="og:description" content="Browse OEM take-off and heavy-duty aftermarket truck parts by category and fitment. Free shipping to the lower 48." />
@@ -322,11 +324,17 @@
   var filtered = !!(state.q || state.vehicle || state.conds.length || state.colors.length ||
                     state.cats.length > 1 || state.makes.length > 1);
 
-  var canonical = TTP.categoryUrl(
-    cat ? cat.slug : (state.makes.length === 1 ? state.makes[0].toLowerCase() : null));
+  /* A single-make view has no permalink of its own: it is /shop/?make=Ford, the
+     URL the footer on every page links to. Its canonical used to be built as
+     /product-category/ford/, which is not a category, so that URL rendered an
+     empty "All Parts" page and every make view pointed Google at it. */
+  var canonical = cat ? TTP.categoryUrl(cat.slug)
+    : (state.makes.length === 1
+        ? TTP.categoryUrl() + '?make=' + encodeURIComponent(state.makes[0])
+        : TTP.categoryUrl());
 
-  var title = cat ? cat.name + ' for Ford, Chevy, GMC & Ram | Texas Truck Parts'
-    : (state.makes[0] ? 'OEM ' + state.makes[0] + ' Truck Parts | Texas Truck Parts — Sugar Land, TX'
+  var title = cat ? TTP.categoryTitle(cat)
+    : (state.makes[0] ? 'OEM ' + state.makes[0] + ' Truck Parts | Texas Truck Parts'
                       : 'Shop OEM Truck Parts | Texas Truck Parts — Sugar Land, TX');
 
   var desc = cat
@@ -351,11 +359,16 @@
     (cat ? '<a href="/shop/">Shop</a><span>/</span><em style="font-style:normal;color:var(--chalk)">'+cat.name+'</em>'
          : '<em style="font-style:normal;color:var(--chalk)">Shop</em>');
 
+  /* Keyed by @type and replaced, not appended: the prerendered category pages
+     (build/prerender.js) already carry these blocks in their HTML. */
   function ld(obj){
+    var key = obj['@type'];
+    var old = document.querySelector('script[type="application/ld+json"][data-ld="' + key + '"]');
     var s = document.createElement('script');
     s.type = 'application/ld+json';
+    s.setAttribute('data-ld', key);
     s.textContent = JSON.stringify(obj);
-    document.head.appendChild(s);
+    if (old) old.replaceWith(s); else document.head.appendChild(s);
   }
 
   ld({

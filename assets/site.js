@@ -124,6 +124,132 @@
     return true;
   };
 
+  /* ---------- search titles & descriptions ----------
+     Catalogue names run 55–100 characters ("2019-2025 Ram 2500 3500 Factory Front
+     Bumper OEM Granite Crystal w/ Sensor Holes") and were used as the <title> with
+     the brand bolted on, so 534 of 540 were cut off mid-word in results. These build
+     a title of at most 60 characters and a description of at most 155 from the same
+     name, keeping what a buyer types (years, make, model, part, finish, part number)
+     and dropping what they don't ("Factory", "Genuine", a second "OEM").
+
+     Used by product.html at runtime and by build/prerender.js, so the raw HTML and
+     the rendered page always carry the same title. The H1 keeps the full name. */
+  var TITLE_MAX = 60, DESC_MAX = 155, BRAND = " | Texas Truck Parts";
+
+  /* A manufacturer part number (FSC19HBL1, TFR3415C, RUPU) is a high-intent search
+     term for branded steel. Store codes (TTP-FB-0029) and eBay item numbers
+     (287372444000) are not, so they never go in a title. */
+  function partNumber(p) {
+    if (!p.brand || !p.sku || /^TTP-/i.test(p.sku)) return "";
+    return /^[A-Z][A-Z0-9]{3,14}$/.test(p.sku) && /[A-Z]{2}/.test(p.sku) ? p.sku : "";
+  }
+
+  function squash(s) {
+    s = " " + s + " ";
+    s = s.replace(/\b(\d{4})\s*-\s*\d{2}(\d{2})\b/g, "$1–$2");          /* 2019-2025 → 2019–25 */
+    s = s.replace(/,?\s*Fits Select\s+/i, " for ");
+    s = s.replace(/\bChevrolet\b/g, "Chevy").replace(/\bDodge,\s*(?=Ram)/g, "");
+    s = s.replace(/\bwith\b/gi, "w/").replace(/\bW\/\s*/g, "w/ ");
+    s = s.replace(/\b(Factory|Genuine|Take[\s-]?Offs?|Takeoff)\b/gi, " ");
+    s = s.replace(/\s[—–]\s/g, " ");
+    /* "2500 HD, 3500 HD" → "2500/3500 HD" */
+    s = s.replace(/\b(\d{4}) ?HD((?:,?\s*\d{4} ?HD)+)/g, function (m, a, rest) {
+      return a + "/" + rest.match(/\d{4}/g).join("/") + " HD";
+    });
+    /* "F250 F350 F450", "F-250, F-350" → "F250/350/450"; "2500 3500" → "2500/3500" */
+    s = s.replace(/\b(F-?)?(\d{3,4})((?:,?\s+(?:F-?)?\d{3,4}\b)+)/g, function (m, f, first, rest) {
+      return (f || "") + first + "/" + rest.match(/\d{3,4}/g).join("/");
+    });
+    var seen = false;
+    s = s.replace(/\bOEM\b/g, function () { if (seen) return " "; seen = true; return "OEM"; });
+    return s.replace(/\s+,/g, ",").replace(/\s{2,}/g, " ").replace(/^[\s,]+|[\s,]+$/g, "");
+  }
+
+  /* Shorten to max: drop low-value words first, then cut at a word boundary. A cut
+     inside a noun phrase ("Front Bumper Fog") reads as broken, so a dangling
+     modifier left at the end goes too. */
+  var OPTIONAL = [/\bSuper Duty\b/, /\bSeries\b/, /\bReplacement\b/, /\bOEM\b/];
+  var DANGLE = /\s+(for|w\/|and|&|Fog|Tail|Head|Front|Rear|Driver|Passenger|Short|Long|Running|Grille|Step|Camera|Sensor|Dually|LH|RH)$/i;
+  function fitTo(s, max) {
+    for (var i = 0; i < OPTIONAL.length && s.length > max; i++) {
+      s = s.replace(OPTIONAL[i], " ").replace(/\s{2,}/g, " ").trim();
+    }
+    if (s.length <= max) return s;
+    s = s.slice(0, max + 1).replace(/\s+\S*$/, "");
+    for (var k = 0; k < 3 && DANGLE.test(s); k++) s = s.replace(DANGLE, "");
+    return s.replace(/[\s,–\-\/(&]+$/, "");
+  }
+
+  /* The name, cleaned: part number and "— Scratch/Dent" tails removed, a trailing
+     "(2019-2024)" moved to the front where the OEM listings already keep years. */
+  TTP.seoName = function (p) {
+    var n = String(p.name || "").replace(/#\s*[A-Z0-9-]+/g, " ")
+      .replace(/\s*[—–-]+\s*Scratch\s*(\/|&|and)\s*Dent\s*$/i, "");
+    var yr = /\(\s*(\d{4}\s*-\s*\d{4})\s*\)/.exec(n);
+    if (yr) n = yr[1] + " " + n.replace(yr[0], " ");
+    n = squash(n);
+    if (p.brand && n.toLowerCase().indexOf(p.brand.toLowerCase()) > 0) {
+      /* "2010-2018 Ram 2500 3500 Ranch Hand Midnight…" — lead with the brand
+         unless the name leads with years, which is how buyers scan OEM listings. */
+      if (!/^\d{4}/.test(n)) n = p.brand + " " + n.replace(new RegExp("\\s*" + p.brand + "\\s*", "i"), " ").trim();
+    }
+    return n.replace(/\s{2,}/g, " ").trim();
+  };
+
+  TTP.productTitle = function (p) {
+    var n = TTP.seoName(p), pn = partNumber(p), tail = pn ? " " + pn : "";
+    if ((n + tail + BRAND).length <= TITLE_MAX) return n + tail + BRAND;
+    return fitTo(n, TITLE_MAX - tail.length) + tail;
+  };
+
+  /* "Genuine OEM take-off 2019–25 Ram 2500/3500 Front Bumper Granite Crystal w/ Sensor
+     Holes. In stock at $949. Free shipping to the lower 48 or pickup in Sugar Land,
+     TX." — condition, the part, the price, the offer. Clauses drop from the end, and
+     the name shortens last, until it fits. */
+  TTP.productDesc = function (p) {
+    var lead = p.condition === "OEM Take-Off" ? "Genuine OEM take-off "
+      : (/scratch|dent/i.test(p.condition || "") ? "New scratch-and-dent " : "New ");
+    var n = TTP.seoName(p), pn = partNumber(p);
+    /* the lead already says OEM; once is enough */
+    if (/OEM/.test(lead)) n = n.replace(/\s*\bOEM\b/g, "").trim();
+    if (pn) n += " (" + pn + ")";
+    var price = !TTP.hasPrice(p) ? "Call for price."
+      : (TTP.inStock(p) ? "In stock at " + money(p.price) + "."
+                        : money(p.price) + ", sold out. Call for another.");
+    var tails = [" Free shipping to the lower 48 or pickup in Sugar Land, TX.",
+                 " Free shipping to the lower 48.", ""];
+    for (var i = 0; i < tails.length; i++) {
+      var d = lead + n + ". " + price + tails[i];
+      if (d.length <= DESC_MAX) return d;
+    }
+    return lead + fitTo(n, DESC_MAX - lead.length - price.length - 2) + ". " + price;
+  };
+
+  /* Category <title>: name the makes actually in the category, not a fixed
+     "Ford, Chevy, GMC & Ram" that tool boxes and racks don't carry. */
+  var MAKE_SHORT = { Chevrolet: "Chevy" };
+  TTP.categoryTitle = function (cat) {
+    var counts = {};
+    TTP.products.forEach(function (p) {
+      if (p.cat === cat.slug) p.makes.forEach(function (m) { counts[m] = (counts[m] || 0) + 1; });
+    });
+    var makes = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })
+      .map(function (m) { return MAKE_SHORT[m] || m; });
+    var list = function (ms) {
+      return ms.length < 2 ? ms.join("") : ms.slice(0, -1).join(", ") + " & " + ms[ms.length - 1];
+    };
+    /* Every make, or the top ones "& More" — never a partial list that reads as
+       complete ("for Ford" on a category that also carries Chevy and Ram). */
+    var tries = [list(makes)];
+    for (var k = Math.min(makes.length - 1, 3); k >= 1; k--) tries.push(makes.slice(0, k).join(", ") + " & More");
+    for (var i = 0; i < tries.length; i++) {
+      if (!makes.length) break;
+      var t = cat.name + " for " + tries[i] + BRAND;
+      if (t.length <= TITLE_MAX) return t;
+    }
+    return fitTo(cat.name, TITLE_MAX - BRAND.length) + BRAND;
+  };
+
   /* ---------- product card ---------- */
   TTP.card = function (p) {
     var b = [];
