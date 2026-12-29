@@ -230,7 +230,7 @@ seeded from its public Store API, so the scraped data still carries it:
 |---|---|---|
 | `data/store-products.json` | ~14,900 | Prototype data, not deployed. Leave |
 | `assets/products.js` — `p.url` | 238 | Never emitted. `TTP.productUrl()` rebuilds from `p.slug` on our own origin |
-| `index.html` — `info@…` email | 0 | **Resolved.** Replaced with `support@truckpartsandaccessories.us` |
+| `index.html` — `info@…` email | 0 | **Resolved.** Replaced with `Support.ranchhand@gmail.com` |
 | Phone `(832) 706-8091` / `(281) 905-1053` | 0 | **Resolved.** Both replaced with `(424) 412-8976` |
 | Templates — canonical / OG / schema | 0 | Cleared; all derive from `TTP.SITE` |
 

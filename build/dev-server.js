@@ -34,7 +34,6 @@ http
     else if (/^\/shop\/?$/.test(rel)) rel = "/category.html";
     else if (/^\/privacy\/?$/.test(rel)) rel = "/privacy.html";
     else if (/^\/terms\/?$/.test(rel)) rel = "/terms.html";
-    else if (/^\/cart\/?$/.test(rel)) rel = "/cart.html";
 
     // keep requests inside the project directory
     const file = path.join(ROOT, path.normalize(rel).replace(/^(\.\.[\\/])+/, ""));

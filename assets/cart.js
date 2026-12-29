@@ -435,12 +435,12 @@
         (bad ? '<p class="cd-bad">' + bad + ' item' + (bad > 1 ? 's do' : ' does') +
                ' not fit your saved truck.</p>' : '') +
       '</div>' +
-      '<a class="btn block" href="/cart/"><span>Review &amp; send order</span></a>' +
+      '<a class="btn block" href="/cart.html"><span>Review &amp; send order</span></a>' +
       /* Deliberately NOT a wa.me link. Sending straight from the drawer produced a
          message with no name, phone, delivery address or payment preference — the
          yard then had to ask for all of it before it could quote freight. This
          routes to the details form and opens it on the form step. */
-      '<a class="btn ghost block wa" href="/cart/?send=wa"><span>' + waIcon() +
+      '<a class="btn ghost block wa" href="/cart.html?send=wa"><span>' + waIcon() +
         'Send on WhatsApp</span></a>';
   }
 
