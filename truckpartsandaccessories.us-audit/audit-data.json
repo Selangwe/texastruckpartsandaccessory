@@ -7,7 +7,7 @@
       "Placeholder reviews on homepage",
       "No Google Business Profile",
       "Returns page missing",
-      "Live canonical placeholder (fixed locally, not deployed)"
+      "Live canonical placeholder (fixed in PR #5, verified on preview; merge to ship)"
     ],
     "quick_wins": [
       "Deploy working copy",
@@ -98,9 +98,11 @@
     },
     {
       "name": "Schema / Structured Data",
-      "score": 70,
+      "score": 75,
       "what_works": [
-        "AutoPartsStore, Product, Breadcrumb, WebSite"
+        "AutoPartsStore, Product, Breadcrumb, WebSite",
+        "ItemList unordered + isPartOf WebSite",
+        "Shipping excludes AK/HI (doesNotShip)"
       ],
       "findings": [
         {

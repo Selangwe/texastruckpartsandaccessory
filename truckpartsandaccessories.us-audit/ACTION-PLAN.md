@@ -3,8 +3,14 @@
 Ordered by dependency, not just severity. Each item: why it matters, what unblocks it, how you'd know it failed,
 and what to watch.
 
+## Status 2026-12-29
+- Phase 0: PR #5 merged and live.
+- Phase 1 item 1 (prerender) and Phase 2 item 5 (title/description templates): done in PR #7, verified on its
+  Vercel preview. Also fixed there: `/shop/?make=…` canonical pointed at a non-existent category.
+- Still open on the owner: placeholder reviews, Google Business Profile, returns/shipping pages, phone number.
+
 ## Phase 0 — Ship what's done (today)
-- [ ] **Deploy the working-copy changes** (canonical/soft-404/cart/schema/headers/og image/search/theme).
+- [x] **Deploy the working-copy changes** (canonical/soft-404/cart/schema/headers/og image/search/theme).
   *Fails if:* raw HTML of `/cart/` still 404s, or Search Console's URL Inspection shows "Duplicate, Google chose
   different canonical" for product URLs after re-crawl. *Watch:* Search Console → Pages → "Indexed" count.
 

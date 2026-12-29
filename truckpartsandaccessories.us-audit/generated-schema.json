@@ -1,0 +1,66 @@
+{
+  "_note": "Snippets to adopt once the facts exist. Replace every [FILL: ...] value with something verifiable; delete any field you cannot fill. Never add AggregateRating or Review until reviews are real.",
+
+  "store_sameAs_after_GBP": {
+    "_where": "index.html AutoPartsStore JSON-LD, replace the sameAs array",
+    "sameAs": [
+      "https://www.facebook.com/people/Ranch-Hand-Bumpers/61585668963901/",
+      "https://www.ebay.com/str/texastruckpartsandaccessories",
+      "[FILL: Google Business Profile URL, e.g. https://maps.google.com/?cid=...]"
+    ]
+  },
+
+  "return_policy_with_fee": {
+    "_where": "product.html Offer.hasMerchantReturnPolicy, once /return-warranty-claims-policy/ is published and states the same terms",
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "US",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 30,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/ReturnShippingFees",
+    "returnShippingFeesAmount": { "@type": "MonetaryAmount", "value": "[FILL: typical return freight, e.g. 150]", "currency": "USD" },
+    "refundType": "https://schema.org/FullRefund",
+    "merchantReturnLink": "https://www.truckpartsandaccessories.us/return-warranty-claims-policy/"
+  },
+
+  "about_page": {
+    "_where": "a new /about/ page",
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": "https://www.truckpartsandaccessories.us/about/",
+    "url": "https://www.truckpartsandaccessories.us/about/",
+    "name": "About Texas Truck Parts",
+    "isPartOf": { "@id": "https://www.truckpartsandaccessories.us/#website" },
+    "about": {
+      "@type": "AutoPartsStore",
+      "@id": "https://www.truckpartsandaccessories.us/#store",
+      "name": "Texas Truck Parts",
+      "url": "https://www.truckpartsandaccessories.us/",
+      "foundingDate": "2019",
+      "founder": { "@type": "Person", "name": "[FILL: owner's name, if they want it public]" }
+    }
+  },
+
+  "contact_page": {
+    "_where": "a new /contact/ page, or the homepage #yard section if it stays there",
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://www.truckpartsandaccessories.us/contact/",
+    "isPartOf": { "@id": "https://www.truckpartsandaccessories.us/#website" },
+    "mainEntity": {
+      "@type": "AutoPartsStore",
+      "@id": "https://www.truckpartsandaccessories.us/#store",
+      "name": "Texas Truck Parts",
+      "telephone": "+19525293586",
+      "email": "support@truckpartsandaccessories.us",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "13618 Florence Rd, Ste D1",
+        "addressLocality": "Sugar Land",
+        "addressRegion": "TX",
+        "postalCode": "77498",
+        "addressCountry": "US"
+      }
+    }
+  }
+}
