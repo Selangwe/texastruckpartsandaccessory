@@ -7,17 +7,19 @@
 <meta name="description" content="Browse OEM take-off and heavy-duty aftermarket truck parts by category and fitment. Filter by year, make, model, color, price and condition. Free shipping to the lower 48." />
 <!-- Canonical/robots/OG are rewritten per view by the script at the foot of this
      file. The values here are the unfiltered /shop/ defaults. -->
-<link rel="canonical" href="__SITE__/shop/" />
+<!-- No static canonical / og:url: this file serves /shop/ AND all 13
+     /product-category/<slug>/ URLs, so a fixed value is wrong for most of them (it
+     used to be the unresolved __SITE__/shop/ on every one). The script below creates
+     them per URL. -->
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <meta property="og:title" content="Shop OEM Truck Parts | Texas Truck Parts — Sugar Land, TX" />
 <meta property="og:description" content="Browse OEM take-off and heavy-duty aftermarket truck parts by category and fitment. Free shipping to the lower 48." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="__SITE__/shop/" />
 <meta property="og:site_name" content="Texas Truck Parts" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="__SITE__/assets/img/og-default.jpg" />
+<meta property="og:image" content="https://www.truckpartsandaccessories.us/assets/img/og-default.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#0b0c0d" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -35,7 +37,7 @@
   .cathead-in{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;position:relative;z-index:1}
   .cathead h1{font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.85;
     text-transform:uppercase;letter-spacing:-.015em;margin:8px 0 12px}
-  .cathead .intro{color:#a9b0b6;font-size:.96rem;line-height:1.65;max-width:62ch}
+  .cathead .intro{color:var(--body-ink);font-size:.96rem;line-height:1.65;max-width:62ch}
   .catstats{display:flex;gap:26px;flex-wrap:wrap;padding-top:8px}
   .catstats div b{font-family:var(--disp);font-weight:900;font-size:2rem;line-height:.9;display:block}
   .catstats div span{font-family:var(--mono);font-size:.48rem;letter-spacing:.16em;color:var(--zinc);text-transform:uppercase}
@@ -60,9 +62,9 @@
        pair, model and the button as another. */
     .finder-band .finder-body{grid-template-columns:1fr 1fr}
     .finder-band .finder-head h3{font-size:1.28rem}
-    .drawer-close{display:block;width:100%;padding:14px;background:var(--oxide);color:#0b0c0d;
+    .drawer-close{display:block;width:100%;padding:14px;background:var(--oxide);color:#fff;
       font-family:var(--disp);font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.06em}
-    .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:94;opacity:0;pointer-events:none;transition:opacity .3s}
+    .scrim{position:fixed;inset:0;background:rgba(21,24,27,.38);z-index:94;opacity:0;pointer-events:none;transition:opacity .3s}
     .scrim.on{opacity:1;pointer-events:auto}
   }
   @media(max-width:560px){
@@ -98,7 +100,9 @@
     </nav>
     <div class="nav-right">
       <a class="tel" href="tel:+19525293586"><b>(952) 529-3586</b><span>Parts desk · Mon–Sat</span></a>
-      <a class="btn" href="#finder"><span>Find My Part</span></a>
+      <button class="searchbtn" data-searchbtn type="button" aria-label="Search parts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
       <button class="cartbtn" data-cartbtn type="button" aria-label="View order">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.6 9H8L6 3H3"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
         <span class="cartn" data-cartcount hidden>0</span>
@@ -265,6 +269,8 @@
   var state = {
     cats:  pathCat ? [pathCat] : (qs.get('cat')  ? [qs.get('cat')]  : []),
     makes: qs.get('make') ? [qs.get('make')] : [],
+    /* Free-text query from the header search panel (site.js headerSearch). */
+    q: (qs.get('q') || '').trim().slice(0, 80),
     conds: [], colors: [], maxPrice: 6000, sort: 'new',
     /* A stored vehicle now applies whether or not ?fit=1 is on the URL. The flag made
        sense while the picker was a sidebar control that reset itself on every load:
@@ -289,21 +295,31 @@
     'low-mileage trucks, plus heavy-duty aftermarket steel from Tough Country, One Source and ' +
     'Ranch Hand. Filter by your truck to see only what bolts on.';
 
-  var h1 = cat ? cat.name : (state.makes[0] ? state.makes[0] + ' Truck Parts' : 'All Parts');
+  var h1 = cat ? cat.name : (state.makes[0] ? state.makes[0] + ' Truck Parts'
+         : (state.q ? 'Results for “' + state.q + '”' : 'All Parts'));
   document.getElementById('catTitle').textContent = h1;
   document.getElementById('kicker').textContent = '// ' + (cat ? cat.name : 'Full catalog');
   document.getElementById('catIntro').textContent = cat ? cat.intro : ALLINTRO;
 
+  /* Creates the element when the template has none — canonical and og:url are
+     deliberately absent from the static head (see the note there). */
   function meta(sel, attr, val) {
     var el = document.querySelector(sel);
-    if (el) el.setAttribute(attr, val);
+    if (!el) {
+      var m = /^(\w+)\[(\w+)="?([^"\]]+)"?\]$/.exec(sel);
+      if (!m) return;
+      el = document.createElement(m[1]);
+      el.setAttribute(m[2], m[3]);
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, val);
   }
 
   /* A category or make view is its own indexable page with its own canonical.
      Anything narrower (colour, condition, price, saved-vehicle fitment) is a
      filtered slice of that page — same products, no unique copy — so it points
      its canonical back at the parent and drops out of the index. */
-  var filtered = !!(state.vehicle || state.conds.length || state.colors.length ||
+  var filtered = !!(state.q || state.vehicle || state.conds.length || state.colors.length ||
                     state.cats.length > 1 || state.makes.length > 1);
 
   var canonical = TTP.categoryUrl(
@@ -432,7 +448,7 @@
   }
 
   document.getElementById('clearAll').addEventListener('click', function(){
-    state.cats=[];state.makes=[];state.conds=[];state.colors=[];state.maxPrice=6000;state.vehicle=null;
+    state.cats=[];state.makes=[];state.conds=[];state.colors=[];state.maxPrice=6000;state.vehicle=null;state.q='';
     TTP.setVehicle(null);
     clearFinder();
     fp.value=6000; pl.textContent='Any';
@@ -482,9 +498,26 @@
 
   var pills = [];   /* hoisted: the delegated handler below reads it by index */
 
+  /* Every word must match, so a query with one stray word ("…tailgate does not",
+     which is what a removed product's slug turns into via product.html) would show
+     nothing. Drop words from the end until something matches — the leading words
+     of a slug are year, make, model, part, which is the useful part of it. */
+  function relaxedSearch(q){
+    var w = q.split(/\s+/).filter(Boolean);
+    while (w.length) {
+      var r = TTP.searchProducts(w.join(' '));
+      if (r.length) return r;
+      w.pop();
+    }
+    return [];
+  }
+
   function render(){
     var v = state.vehicle;
-    var out = TTP.products.filter(function(p){
+    /* The text query narrows first, through the same matcher the header search
+       uses for its live results, so the two never disagree about a match. */
+    var pool = state.q ? relaxedSearch(state.q) : TTP.products;
+    var out = pool.filter(function(p){
       if (state.cats.length   && state.cats.indexOf(p.cat) === -1) return false;
       if (state.makes.length  && !p.makes.some(function(m){return state.makes.indexOf(m)>-1;})) return false;
       if (state.conds.length  && state.conds.indexOf(p.condition) === -1) return false;
@@ -513,6 +546,7 @@
 
     /* active filter pills */
     pills = [];
+    if (state.q) pills.push({t:'“' + TTP.esc(state.q) + '”', k:'q'});
     if (v) pills.push({t:'Fits ' + v.year + ' ' + v.make + (v.model && v.model!=='All models' ? ' '+v.model : ''), k:'veh'});
     state.cats.forEach(function(c){
       var m = TTP.categories.filter(function(x){return x.slug===c;})[0];
@@ -537,7 +571,8 @@
     if (!b) return;
     var p = pills[+b.getAttribute('data-i')];
     if (!p) return;
-    if (p.k==='veh'){ state.vehicle=null; TTP.setVehicle(null); clearFinder(); }
+    if (p.k==='q'){ state.q=''; history.replaceState(null,'',location.pathname); }
+    else if (p.k==='veh'){ state.vehicle=null; TTP.setVehicle(null); clearFinder(); }
     else if (p.k==='price'){ state.maxPrice=6000; fp.value=6000; pl.textContent='Any'; }
     else {
       state[p.k].splice(state[p.k].indexOf(p.v),1);

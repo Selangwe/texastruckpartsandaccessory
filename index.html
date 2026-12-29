@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="Texas Truck Parts — OEM Take-Off Truck Parts, Sugar Land TX" />
 <meta name="twitter:description" content="Factory take-off bumpers, beds, tailgates and lights at 40–60% below dealer. Fits-your-truck guaranteed." />
 <meta name="twitter:image" content="https://www.truckpartsandaccessories.us/assets/img/og-default.jpg" />
-<meta name="theme-color" content="#0b0c0d" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -72,7 +72,10 @@
      .plate is the poster frame as its own layer, not the <video poster> attribute:
      the video starts at opacity 0, so a poster attribute would be invisible on every
      visit that never loads the file (mobile, save-data, reduced motion). */
-  .hero-bg{position:absolute;z-index:0;inset:0;overflow:hidden;background:var(--asphalt)}
+  /* Light theme: the reel now sits under a WHITE scrim with dark type over it, so
+     it is graded lighter and shown fainter — texture and motion behind the words,
+     not a dark plate the words are cut out of. */
+  .hero-bg{position:absolute;z-index:0;inset:0;overflow:hidden;background:#fff}
   /* The grade used to be grayscale(.92) brightness(.58) at opacity .62, and under the
      four layers stacked on top of it that left roughly a fifth of the source luminance
      on screen — enough to see that something is there, not enough to see it MOVE. The
@@ -80,8 +83,8 @@
      scrims below are untouched on desktop because they are what the headline was
      contrast-checked against. */
   .hero-bg .plate,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    filter:grayscale(.82) contrast(1.12) brightness(.76) saturate(.92);
-    opacity:.7;transition:opacity 1.4s var(--ease)}
+    filter:grayscale(.85) contrast(1.05) brightness(1.08);
+    opacity:.55;transition:opacity 1.4s var(--ease)}
   .hero-bg .plate{background:url(/assets/video/hero-poster.jpg) center/cover no-repeat}
   .hero-bg video{opacity:0}
   /* cross-dissolve still -> motion. Both layers hold the same frame at the moment of
@@ -89,14 +92,16 @@
      reel settles a tenth above the plate rather than level with it — a still held at
      full strength competes with the type, where the same level in motion reads as
      motion — and .7 -> .8 across 1.4s is well under what the eye catches as a step. */
-  .hero-bg.ready video{opacity:.8}
+  .hero-bg.ready video{opacity:.62}
   .hero-bg.ready .plate{opacity:0}
-  .hero-bg::before{content:"";position:absolute;inset:0;background:var(--oxide);mix-blend-mode:color;opacity:.22}
+  .hero-bg::before{content:"";position:absolute;inset:0;background:var(--oxide);mix-blend-mode:color;opacity:.14}
   /* Scrims: a hard floor down the headline column, and a fade to solid asphalt at the
      bottom so the stat rail keeps sitting on flat ground exactly as it does today. */
+  /* One centred column now, so the scrim is densest in the middle where the type
+     is and opens toward the edges, then fades to solid white for the stat rail. */
   .hero-bg::after{content:"";position:absolute;inset:0;background:
-    linear-gradient(90deg,rgba(11,12,13,.94) 0%,rgba(11,12,13,.66) 42%,rgba(11,12,13,.28) 72%,rgba(11,12,13,.5) 100%),
-    linear-gradient(180deg,rgba(11,12,13,.55) 0%,rgba(11,12,13,.2) 30%,rgba(11,12,13,.86) 82%,var(--asphalt) 100%)}
+    radial-gradient(ellipse 60% 70% at 50% 45%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.74) 55%,rgba(255,255,255,.55) 100%),
+    linear-gradient(180deg,rgba(255,255,255,0) 60%,#fff 100%)}
 
   /* Feed strip above the rail. Hidden until the reel is actually running — a timecode
      ticking over a frozen still would be claiming something that is not happening. */
@@ -105,9 +110,11 @@
   .hero-bg.ready ~ .wrap .hero-feed{display:flex}
   .hero-feed .dot{width:6px;height:6px;background:var(--oxide);animation:blink 1.7s steps(1) infinite}
   .hero-feed [data-tc]{color:var(--zinc)}
-  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:end}
-  .eyebrow{display:flex;align-items:center;gap:11px;color:var(--hazard);margin-bottom:20px}
-  .eyebrow .dot{width:8px;height:8px;background:var(--hazard);animation:blink 1.7s steps(1) infinite}
+  /* Single centred column. The fitment form that used to fill the right-hand column
+     is now the header search panel (site.js headerSearch). */
+  .hero-in{position:relative;z-index:2;max-width:980px;margin-inline:auto;text-align:center}
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:var(--oxide-ink);margin-bottom:20px}
+  .eyebrow .dot{width:8px;height:8px;background:var(--oxide);animation:blink 1.7s steps(1) infinite}
   @keyframes blink{50%{opacity:.15}}
   .hero h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.79;
     font-size:clamp(3.1rem,10vw,8.6rem);letter-spacing:-.02em}
@@ -118,11 +125,10 @@
   @keyframes rise{to{transform:translateY(0)}}
   .hero h1 .fill{color:var(--oxide)}
   .hero h1 .out{-webkit-text-stroke:2px var(--oxide);color:transparent}
-  .hero-sub{max-width:47ch;color:#b4bac0;font-size:1.04rem;margin:24px 0 28px;opacity:0;animation:fade .7s .5s var(--ease) forwards}
+  .hero-sub{max-width:52ch;color:var(--body-ink);font-size:1.08rem;margin:24px auto 30px;opacity:0;animation:fade .7s .5s var(--ease) forwards}
   .hero-sub b{color:var(--chalk);font-weight:600}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .7s .62s var(--ease) forwards}
+  .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;animation:fade .7s .62s var(--ease) forwards}
   @keyframes fade{to{opacity:1}}
-  .finder{opacity:0;animation:fade .8s .35s var(--ease) forwards}
   .hero-rail{margin-top:56px;position:relative;z-index:2}
   /* The hero still is the phone's replacement for the reel; above 900px the reel
      itself is playing behind the type and a second copy of its poster frame in
@@ -134,8 +140,8 @@
     min-height:262px;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s var(--ease)}
   .cat:nth-child(1),.cat:nth-child(6){grid-column:span 3}
   .cat::before{content:attr(data-n);position:absolute;right:12px;top:2px;font-family:var(--disp);font-weight:900;
-    font-size:5.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);transition:.45s var(--ease)}
-  .cat:hover{background:#1c2024}
+    font-size:5.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(21,24,27,.08);transition:.45s var(--ease)}
+  .cat:hover{background:#fff4ec}
   .cat:hover::before{-webkit-text-stroke-color:rgba(var(--oxide-rgb),.5);transform:translateY(-4px)}
   .cat svg.part{height:88px;width:auto;color:var(--zinc);transition:color .4s,transform .5s var(--ease);align-self:flex-start}
   .cat:hover svg.part{color:var(--oxide);transform:translateX(6px)}
@@ -143,25 +149,26 @@
   .cat.hasphoto{padding:0;justify-content:flex-end}
   .cat .catbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     filter:grayscale(.35) contrast(1.05);transition:transform .7s var(--ease),filter .5s}
+  /* White fade up from the bottom so the dark tile copy reads over the photo. */
   .cat.hasphoto::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(11,12,13,.25) 0%,rgba(11,12,13,.72) 52%,rgba(11,12,13,.94) 100%)}
+    background:linear-gradient(180deg,rgba(255,255,255,0) 22%,rgba(255,255,255,.78) 60%,rgba(255,255,255,.97) 100%)}
   .cat.hasphoto:hover .catbg{transform:scale(1.06);filter:grayscale(0) contrast(1.08)}
   .cat.hasphoto .catcopy{position:relative;z-index:2;padding:24px 22px 22px}
   .cat.hasphoto::before{z-index:2}
   .cat h3{font-family:var(--disp);font-weight:800;font-size:1.72rem;text-transform:uppercase;line-height:.94}
   .cat p{color:var(--zinc);font-size:.85rem;margin-top:5px}
-  .cat .n{font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;color:var(--oxide);margin-top:11px;display:block}
+  .cat .n{font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;color:var(--oxide-ink);margin-top:11px;display:block}
 
   .fin{border:1px solid var(--line-hard);background:var(--panel);display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
   .fin-l{padding:46px 42px}
   .fin-l h2{font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,4.8vw,3.7rem);line-height:.85;text-transform:uppercase}
   .fin-l h2 em{font-style:normal;color:var(--hazard)}
-  .fin-l p{color:#a6adb4;max-width:44ch;margin:16px 0 22px}
+  .fin-l p{color:var(--body-ink);max-width:44ch;margin:16px 0 22px}
   .lenders{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
   .lenders span{border:1px solid var(--line-hard);padding:8px 15px;font-family:var(--disp);font-weight:800;
-    font-size:1.1rem;letter-spacing:.05em;text-transform:uppercase;color:#c4c9ce}
+    font-size:1.1rem;letter-spacing:.05em;text-transform:uppercase;color:var(--chalk)}
   .fin-r{border-left:1px solid var(--line-hard);padding:42px;display:flex;flex-direction:column;justify-content:center;gap:15px;
-    background:repeating-linear-gradient(135deg,rgba(242,194,0,.045) 0 14px,transparent 14px 28px)}
+    background:repeating-linear-gradient(135deg,rgba(var(--oxide-rgb),.06) 0 14px,transparent 14px 28px)}
   .calc{font-family:var(--disp);font-weight:900;font-size:4.8rem;line-height:.8;letter-spacing:-.02em;color:var(--hazard)}
   .calc sup{font-size:1.5rem;vertical-align:top}
   .calc small{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;color:var(--zinc);display:block;margin-top:11px;line-height:1.6}
@@ -190,22 +197,22 @@
 
   .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
   .rev{border:1px solid var(--line);background:var(--plate);padding:24px 22px}
-  .stars{color:var(--hazard);letter-spacing:2px;font-size:.95rem}
-  .rev p{color:#b7bdc3;font-size:.92rem;margin:11px 0 15px;line-height:1.6}
+  .stars{color:var(--oxide);letter-spacing:2px;font-size:.95rem}
+  .rev p{color:var(--body-ink);font-size:.92rem;margin:11px 0 15px;line-height:1.6}
   .rev b{font-family:var(--disp);font-size:1.2rem;text-transform:uppercase;letter-spacing:.02em}
   .rev span{font-family:var(--mono);font-size:.48rem;letter-spacing:.14em;color:var(--zinc-dim);display:block;margin-top:2px}
 
-  .cta-in{background:var(--oxide);color:#0b0c0d;padding:56px 42px;display:flex;align-items:center;
+  .cta-in{background:var(--oxide);color:#fff;padding:56px 42px;display:flex;align-items:center;
     justify-content:space-between;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
-  .cta-in::after{content:"";position:absolute;right:-60px;top:-40px;width:300px;height:300px;border:38px solid rgba(0,0,0,.07);border-radius:50%}
+  .cta-in::after{content:"";position:absolute;right:-60px;top:-40px;width:300px;height:300px;border:38px solid rgba(255,255,255,.12);border-radius:50%}
   .cta-in h2{font-family:var(--disp);font-weight:900;font-size:clamp(2.1rem,5.4vw,4.3rem);line-height:.83;text-transform:uppercase;max-width:17ch;position:relative}
-  .cta-in p{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;opacity:.72}
-  .cta-in .btn{background:#0b0c0d;color:var(--chalk);border-color:#0b0c0d}
-  .cta-in .btn::after{background:#fff}
-  .cta-in .btn:hover>*{color:#0b0c0d}
+  .cta-in p{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;opacity:.92}
+  .cta-in .btn{background:#fff;color:var(--oxide-ink);border-color:#fff}
+  .cta-in .btn::after{background:var(--chalk)}
+  .cta-in .btn:hover{border-color:var(--chalk)}
+  .cta-in .btn:hover>*{color:#fff}
 
   @media(max-width:1120px){
-    .hero-in{grid-template-columns:1fr;gap:36px;align-items:start}
     /* One vertical scrim replaces the desktop pair, because with the hero stacked to a
        single column the type runs the full width and there is no clear left column to
        protect. The old mid-stops (.6 at 34%, .9 at 80%) took a reel that was already
@@ -214,7 +221,7 @@
        rail actually sit; only the middle opens up, and the headline still clears 5:1
        against the brightest frame in the reel. */
     .hero-bg::after{background:
-      linear-gradient(180deg,rgba(11,12,13,.76) 0%,rgba(11,12,13,.44) 38%,rgba(11,12,13,.86) 80%,var(--asphalt) 100%)}
+      linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.7) 40%,rgba(255,255,255,.9) 80%,#fff 100%)}
     .cats{grid-template-columns:repeat(4,1fr)}
     .cat,.cat:nth-child(1),.cat:nth-child(6){grid-column:span 2}
     .fin,.yard{grid-template-columns:1fr}
@@ -231,12 +238,10 @@
      glow and the blueprint grid were all scaffolding for the video, and
      stacked over a flat plate they only mud the type. What is left is the
      composition itself — eyebrow, headline, one line of copy, one still,
-     two buttons — on plain asphalt.
+     two buttons — on plain white.
 
-     The fitment form leaves the hero and becomes its own full-bleed band
-     directly underneath it: on a phone a three-select form inside the hero
-     pushed the headline and the price claim off the first screen, and the
-     form is the second thing someone does, not the first.
+     The fitment form is no longer in the hero at all, on any width: it is
+     the header search panel behind the search icon (site.js headerSearch).
      ====================================================================== */
   @media(max-width:900px){
     .hero-bg,.hero::before,.hero::after{display:none}
@@ -247,7 +252,7 @@
        clamp tops out at 10vw, which on a narrow screen broke "Dealer quality."
        onto a fourth line and lost the stacked-block shape of the lockup. */
     .hero h1{font-size:clamp(2.85rem,13.5vw,4.6rem);line-height:.83}
-    .hero-sub{max-width:none;font-size:1rem;margin:18px 0 24px}
+    .hero-sub{max-width:none;font-size:1rem;margin:18px auto 24px}
 
     .sub-rest{display:none}
 
@@ -255,7 +260,7 @@
        the point of the thing is that the part has nothing behind it. One white
        block is also the only light surface on the page, which is most of why a
        hero this plain still has somewhere for the eye to land. */
-    .hero-shot{display:block;position:relative;margin:0 0 22px;overflow:hidden;
+    .hero-shot{display:block;position:relative;margin:0 auto 22px;max-width:560px;overflow:hidden;
       background:#fff;border:1px solid var(--line-hard)}
     /* The source is square with the part across its middle band and white above
        and below, so `cover` crops away the empty half and lets the part run the
@@ -266,7 +271,7 @@
     .hero-shot img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 46%;
       padding:0 8px 16px}
     .hero-shot-tag{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;
-      padding:9px 13px;background:var(--asphalt);color:#b4bac0;
+      padding:9px 13px;background:#fff;color:var(--zinc);border-top:1px solid var(--line);
       font-family:var(--mono);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase}
     .hero-shot-tag .dot{width:6px;height:6px;background:var(--oxide);flex-shrink:0}
     .hero-shot:active{border-color:var(--oxide)}
@@ -274,7 +279,7 @@
     /* Two 50%-width buttons at this size land at roughly 150px each and read as
        one split control rather than two choices. Stacked and full width, each is
        an unambiguous target well over the 44px floor. */
-    .hero-cta{display:grid;gap:10px}
+    .hero-cta{display:grid;gap:10px;justify-content:stretch;max-width:560px;margin-inline:auto}
     .hero-cta .btn{width:100%;padding:16px 20px}
 
     /* ---- the fitment form, now a band of its own ----
@@ -285,11 +290,6 @@
        the two, and the pair stay in step on their own this way. The side borders
        go with the inset — a border running off both edges of the screen is a seam,
        not a frame. */
-    .finder{margin:32px 0 0;margin-inline:calc(50% - 50vw);
-      border-left:none;border-right:none;box-shadow:none}
-    .finder-head{padding:16px 4vw 13px}
-    .finder-body{padding:18px 4vw 22px;gap:10px}
-    .finder-out{padding-top:12px}
     .hero-rail{margin-top:34px}
   }
   @media(max-width:640px){
@@ -335,7 +335,9 @@
         <b>(952) 529-3586</b>
         <span>Parts desk · Mon–Sat</span>
       </a>
-      <a class="btn" href="#finder"><span>Find My Part</span></a>
+      <button class="searchbtn" data-searchbtn type="button" aria-label="Search parts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
       <button class="cartbtn" data-cartbtn type="button" aria-label="View order">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.6 9H8L6 3H3"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
         <span class="cartn" data-cartcount hidden>0</span>
@@ -354,7 +356,10 @@
 </header>
 
 <main>
-<!-- ===== HERO + YMM FITMENT SEARCH ===== -->
+<!-- ===== HERO =====
+     The fitment form used to sit in a second column here. It now lives behind the
+     search icon in the header (site.js headerSearch) on every page, so the hero is
+     one centred column: eyebrow, headline, one line of copy, two buttons. -->
 <section class="hero">
   <!-- Decorative atmosphere only. The <source> still carries data-src rather than src:
        the file has to stay detached until script picks WHICH of the two encodes to
@@ -447,30 +452,6 @@
         <a class="btn ghost" href="tel:+19525293586"><span>Talk to a Parts Guy</span></a>
       </div>
     </div>
-
-    <form class="finder" id="finder" autocomplete="off">
-      <div class="hz" style="height:6px"></div>
-      <div class="finder-head">
-        <h3>Will it fit my truck?</h3>
-        <span class="mono" data-step>Step 01 / 03</span>
-      </div>
-      <div class="finder-body">
-        <div class="field">
-          <label for="yr">Year</label>
-          <select id="yr" data-yr aria-label="Year"><option value="">Select year</option></select>
-        </div>
-        <div class="field">
-          <label for="mk">Make</label>
-          <select id="mk" data-mk disabled aria-label="Make"><option value="">Select make</option></select>
-        </div>
-        <div class="field">
-          <label for="md">Model</label>
-          <select id="md" data-md disabled aria-label="Model"><option value="">Select model</option></select>
-        </div>
-        <button class="btn block" type="submit"><span>Show Parts That Fit</span></button>
-        <div class="finder-out mono" data-out>Awaiting vehicle input…</div>
-      </div>
-    </form>
   </div>
 
   <div class="wrap hero-rail">
@@ -641,11 +622,11 @@
   <div class="wrap">
     <div class="yard rv">
       <div class="yard-map">
-        <svg viewBox="0 0 400 420" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1" aria-hidden="true">
+        <svg viewBox="0 0 400 420" fill="none" stroke="rgba(21,24,27,.08)" stroke-width="1" aria-hidden="true">
           <path d="M0 60h400M0 140h400M0 220h400M0 300h400M0 380h400"/>
           <path d="M60 0v420M140 0v420M220 0v420M300 0v420M380 0v420"/>
           <path class="yard-route" d="M-20 300L200 80l240 240" stroke-width="3"/>
-          <path d="M0 224h400" stroke="rgba(242,194,0,.22)" stroke-width="2" stroke-dasharray="14 10"/>
+          <path d="M0 224h400" stroke="rgba(238,100,0,.25)" stroke-width="2" stroke-dasharray="14 10"/>
           <rect class="yard-lot" x="152" y="168" width="112" height="72"/>
         </svg>
         <div class="pin"><div class="ring"></div><span>The Yard</span></div>
@@ -665,7 +646,7 @@
         </div>
         <div class="irow">
           <span class="mono">Email</span>
-          <p><a href="mailto:Support.ranchhand@gmail.com">Support.ranchhand@gmail.com</a></p>
+          <p><a href="mailto:support@truckpartsandaccessories.us">support@truckpartsandaccessories.us</a></p>
         </div>
         <div class="irow hours">
           <div><span class="mono">Mon – Fri</span><p>8:00A — 6:00P</p></div>
@@ -765,7 +746,7 @@
   "image":"https://www.truckpartsandaccessories.us/assets/img/og-default.jpg",
   "sameAs":["https://www.facebook.com/people/Ranch-Hand-Bumpers/61585668963901/"],
   "telephone":"+1-952-529-3586",
-  "email":"Support.ranchhand@gmail.com",
+  "email":"support@truckpartsandaccessories.us",
   "priceRange":"$$",
   "currenciesAccepted":"USD",
   "paymentAccepted":"Visa, Mastercard, Apple Pay, Google Pay, Zelle, Cryptocurrency, Venmo, Cash, Bank Transfer, Snap Finance, Acima, Progressive Leasing",
@@ -775,14 +756,17 @@
   "hasMap":"https://www.google.com/maps/search/?api=1&query=13618+Florence+Rd+Ste+D1+Sugar+Land+TX+77498",
   "openingHoursSpecification":[
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"00:00","closes":"00:00"}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}
   ],
   "areaServed":[
     {"@type":"City","name":"Sugar Land","addressRegion":"TX"},
     {"@type":"City","name":"Houston","addressRegion":"TX"},
     {"@type":"City","name":"Katy","addressRegion":"TX"},
     {"@type":"City","name":"Pearland","addressRegion":"TX"},
+    {"@type":"City","name":"Missouri City","addressRegion":"TX"},
+    {"@type":"City","name":"Richmond","addressRegion":"TX"},
+    {"@type":"City","name":"Stafford","addressRegion":"TX"},
+    {"@type":"AdministrativeArea","name":"Fort Bend County, TX"},
     {"@type":"Country","name":"United States"}
   ],
   "hasOfferCatalog":{
@@ -797,6 +781,20 @@
       {"@type":"OfferCatalog","name":"Wheels & Tires","url":"https://www.truckpartsandaccessories.us/product-category/wheels-tires/"}
     ]
   }
+}
+</script>
+<!-- Sunday is closed, which schema expresses by leaving the day out; the old
+     opens/closes 00:00 entry read as open around the clock. -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "@id":"https://www.truckpartsandaccessories.us/#website",
+  "url":"https://www.truckpartsandaccessories.us/",
+  "name":"Texas Truck Parts",
+  "alternateName":"Texas Truck Parts & Accessories",
+  "inLanguage":"en-US",
+  "publisher":{"@id":"https://www.truckpartsandaccessories.us/#store"}
 }
 </script>
 
@@ -857,7 +855,6 @@
     mo.textContent=Math.max(55,Math.round(v/12));
   });
 
-  TTP.initFinder(document.getElementById('finder'));
 
   /* part-request form — composes a plain-text message and hands it to the
      customer's own mail client. There is no server here to receive a POST, so

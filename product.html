@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Product | Texas Truck Parts</title>
 <meta name="description" content="Genuine OEM take-off truck parts with verified fitment, free shipping to the lower 48, and financing from $55/mo." />
-<!-- Canonical and OG are rewritten to the product's own permalink by the script at
-     the foot of this file. In the Woo port single-product.php / Rank Math emits
-     them server-side — a canonical that only exists after JS runs is a canonical
-     some crawlers will never see. -->
-<link rel="canonical" href="__SITE__/shop/" />
+<!-- No static canonical or og:url. This one file serves every /product/<slug>/ URL,
+     so any value written here is wrong for 539 of them — and it used to say
+     __SITE__/shop/, which told a non-rendering crawler that every product was a
+     duplicate of the shop page, with an unresolved token in the URL to boot. The
+     script at the foot of this file creates both from the slug. Prerendering the
+     product pages (so the raw HTML carries the real values) is the full fix. -->
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <meta property="og:type" content="product" />
 <meta property="og:title" content="Product | Texas Truck Parts" />
 <meta property="og:description" content="Genuine OEM take-off truck parts with verified fitment, free shipping to the lower 48, and financing from $55/mo." />
-<meta property="og:url" content="__SITE__/shop/" />
 <meta property="og:site_name" content="Texas Truck Parts" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="__SITE__/assets/img/og-default.jpg" />
+<meta property="og:image" content="https://www.truckpartsandaccessories.us/assets/img/og-default.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#0b0c0d" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -33,14 +33,14 @@
 <style>
   .pdp-wrap{padding-bottom:70px}
   .fitcheck{border:1px solid var(--line-hard);background:var(--panel);padding:16px 18px;margin:22px 0}
-  .fitcheck.yes{border-color:rgba(57,201,184,.5);background:rgba(57,201,184,.07)}
+  .fitcheck.yes{border-color:rgba(14,122,108,.5);background:rgba(14,122,108,.07)}
   .fitcheck.no{border-color:rgba(var(--oxide-rgb),.5);background:rgba(var(--oxide-rgb),.07)}
   .fitcheck .hd{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:800;
     font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em}
   .fitcheck .hd svg{width:19px;height:19px;fill:none;stroke-width:2.6;flex-shrink:0}
   .fitcheck.yes .hd{color:var(--weld)} .fitcheck.yes .hd svg{stroke:var(--weld)}
   .fitcheck.no .hd{color:var(--oxide)} .fitcheck.no .hd svg{stroke:var(--oxide)}
-  .fitcheck p{font-size:.86rem;color:#a9b0b6;margin-top:6px}
+  .fitcheck p{font-size:.86rem;color:var(--body-ink);margin-top:6px}
   .fitcheck a{color:var(--oxide);border-bottom:1px solid currentColor}
   .shipbox{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
   .shipbox div{background:var(--plate);padding:14px 16px}
@@ -79,7 +79,9 @@
     </nav>
     <div class="nav-right">
       <a class="tel" href="tel:+19525293586"><b>(952) 529-3586</b><span>Parts desk · Mon–Sat</span></a>
-      <a class="btn" href="/shop/"><span>Find My Part</span></a>
+      <button class="searchbtn" data-searchbtn type="button" aria-label="Search parts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
       <button class="cartbtn" data-cartbtn type="button" aria-label="View order">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.6 9H8L6 3H3"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
         <span class="cartn" data-cartcount hidden>0</span>
@@ -161,9 +163,19 @@
   if (slug) {
     p = TTP.products.filter(function(x){ return x.slug === slug; })[0] || null;
   }
-  if (!p) {
+  if (!p && !slug) {
     var id = +(new URLSearchParams(location.search).get('id') || 1);
-    p = TTP.products.filter(function(x){ return x.id === id; })[0] || TTP.products[0];
+    p = TTP.products.filter(function(x){ return x.id === id; })[0] || null;
+  }
+  /* Unknown slug (sold and removed, mistyped, or a stale link). This used to fall
+     back to product 0, so every junk URL answered 200 with a real product on it —
+     a soft 404 for each. Keep it out of the index and send the visitor to a search
+     for the words in the slug, which usually finds the part or its replacement. */
+  if (!p) {
+    var rb = document.querySelector('meta[name=robots]');
+    if (rb) rb.setAttribute('content', 'noindex,follow');
+    location.replace(TTP.categoryPath() + (slug ? '?q=' + encodeURIComponent(slug.replace(/-\d+$/, '').split('-').slice(0, 6).join(' ')) : ''));
+    return;
   }
   TTP.currentProduct = p;
   var cat = TTP.categories.filter(function(c){return c.slug===p.cat;})[0] || {name:p.catName,slug:p.cat};
@@ -185,13 +197,19 @@
     var el = document.querySelector(sel);
     if (el) el.setAttribute(attr, val);
   }
+  /* canonical and og:url have no static element (see the note in <head>) */
+  function addHead(tag, attrs) {
+    var el = document.createElement(tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    document.head.appendChild(el);
+  }
 
   document.title = title;
   meta('meta[name=description]', 'content', desc);
-  meta('link[rel=canonical]', 'href', pageUrl);
+  addHead('link', {rel: 'canonical', href: pageUrl});
+  addHead('meta', {property: 'og:url', content: pageUrl});
   meta('meta[property="og:title"]', 'content', title);
   meta('meta[property="og:description"]', 'content', desc);
-  meta('meta[property="og:url"]', 'content', pageUrl);
   meta('meta[property="og:image"]', 'content', hero);
 
   /* ---------- breadcrumb ---------- */
@@ -445,8 +463,11 @@
     s.textContent = JSON.stringify(obj);
     document.head.appendChild(s);
   }
-  var condition = p.condition === 'OEM Take-Off'
-    ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition";
+  /* Take-offs are used; scratch-and-dent stock is new but damaged, and saying
+     NewCondition for it would be a misrepresentation to Merchant Center. */
+  var condition = p.condition === 'OEM Take-Off' ? "https://schema.org/UsedCondition"
+    : /scratch|dent/i.test(p.condition || '') ? "https://schema.org/DamagedCondition"
+    : "https://schema.org/NewCondition";
 
   /* Prices change; an offer with no priceValidUntil can be treated as stale.
      One year out matches how often this catalogue reprices. */
@@ -454,18 +475,26 @@
 
   ld({
     "@context":"https://schema.org","@type":"Product",
-    "name":p.name,"sku":TTP.sku(p),"mpn":TTP.sku(p),"description":p.desc,
-    "image":p.images.map(function(im){ return abs(im.main || im.thumb); }),
-    "brand":{"@type":"Brand","name":p.brand || (p.makes[0] ? p.makes[0]+' OEM' : 'OEM')},
+    /* No mpn: TTP.sku is the store's own code (or a derived TTP-xx-id), not a
+       manufacturer part number, and a fake MPN poisons product matching. Brand is
+       the real manufacturer when the feed has one; for an OEM take-off that IS the
+       truck maker ("Ford", not the invented brand "Ford OEM"); otherwise omitted. */
+    "name":p.name,"sku":TTP.sku(p),"description":p.desc,
+    "image":p.images.length ? p.images.map(function(im){ return abs(im.main || im.thumb); })
+                            : [SITE + '/assets/img/og-default.jpg'],
+    "brand":p.brand ? {"@type":"Brand","name":p.brand}
+           : (p.condition === 'OEM Take-Off' && p.makes[0] ? {"@type":"Brand","name":p.makes[0]} : undefined),
     "category":cat.name,
-    "itemCondition":condition,
     /* Fitment as machine-readable properties — this is what an AI answer engine
        needs to say "yes, that fits a 2021 F-250" without parsing the title. */
-    "isAccessoryOrSparePartFor":p.makes.map(function(m){
-      return {"@type":"Vehicle","manufacturer":{"@type":"Organization","name":m},
-              "vehicleModelDate":p.yearFrom ? p.yearFrom+'-'+p.yearTo : undefined,
-              "model":p.models.length ? p.models.join(', ') : undefined};
-    }),
+    /* One Vehicle per make × model. vehicleModelDate takes a single year, so the
+       range lives in additionalProperty below rather than as a malformed "2019-2026". */
+    "isAccessoryOrSparePartFor":[].concat.apply([], p.makes.map(function(m){
+      return (p.models.length ? p.models : [null]).map(function(md){
+        return {"@type":"Vehicle","manufacturer":{"@type":"Organization","name":m},
+                "model":md || undefined};
+      });
+    })),
     "additionalProperty":[
       p.yearFrom && {"@type":"PropertyValue","name":"Fits years","value":p.yearFrom+'–'+p.yearTo},
       p.makes.length && {"@type":"PropertyValue","name":"Make","value":p.makes.join(' / ')},
@@ -474,18 +503,19 @@
       p.side && {"@type":"PropertyValue","name":"Side","value":p.side},
       {"@type":"PropertyValue","name":"Condition","value":p.condition}
     ].filter(Boolean),
-    /* An Offer with no price is invalid to Google, and inventing one would be worse.
-       Products sold on "message for pricing" get availability and seller but no
-       price node — they simply will not compete for price-based rich results until
-       a real number exists. */
-    "offers":{
+    /* An Offer with no price is invalid to Google (Search Console flags it), and
+       inventing one would be worse. Products sold on "message for pricing" emit no
+       offers node at all — a valid, price-less Product — until a real number exists. */
+    "offers": !priced ? undefined : {
       "@type":"Offer","url":pageUrl,"priceCurrency":"USD",
-      "price": priced ? p.price : undefined,
-      "priceValidUntil": priced ? validUntil : undefined,
+      "price":p.price,
+      "priceValidUntil":validUntil,
       "availability": stocked ? "https://schema.org/InStock"
                               : "https://schema.org/OutOfStock",
       "itemCondition":condition,
-      "seller":{"@id":SITE+"/#store"},
+      /* Inline, not {"@id":"/#store"}: Google does not resolve an @id defined on
+         a different page, so the reference resolved to nothing here. */
+      "seller":{"@type":"Organization","name":"Texas Truck Parts","url":SITE+"/"},
       "shippingDetails":{"@type":"OfferShippingDetails",
         "shippingRate":{"@type":"MonetaryAmount","value":0,"currency":"USD"},
         "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"},
