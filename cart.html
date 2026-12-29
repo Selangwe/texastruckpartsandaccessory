@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Your Order | Texas Truck Parts</title>
 <meta name="description" content="Review your order, confirm fitment and send the details to our parts desk. Nothing is charged on this page." />
-<link rel="canonical" href="__SITE__/cart/" />
+<link rel="canonical" href="https://www.truckpartsandaccessories.us/cart/" />
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your Order | Texas Truck Parts">
 <meta property="og:description" content="Review your order, confirm fitment and send the details to our parts desk. Nothing is charged on this page.">
-<meta property="og:url" content="__SITE__/cart/">
+<meta property="og:url" content="https://www.truckpartsandaccessories.us/cart/">
 <meta property="og:site_name" content="Texas Truck Parts">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="__SITE__/assets/img/og-default.jpg">
+<meta property="og:image" content="https://www.truckpartsandaccessories.us/assets/img/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0c0d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -51,7 +51,7 @@
   .ol-meta h3{font-family:var(--disp);font-weight:800;font-size:1.14rem;text-transform:uppercase;line-height:1.08}
   .ol-meta h3 a:hover{color:var(--oxide)}
   .ol-ship{font-size:.78rem;color:var(--zinc)}
-  .ol-warn{border:1px solid rgba(var(--oxide-rgb),.5);background:rgba(var(--oxide-rgb),.09);padding:9px 11px;font-size:.78rem;color:#f3c9ba;margin-top:2px}
+  .ol-warn{border:1px solid rgba(var(--oxide-rgb),.5);background:rgba(var(--oxide-rgb),.09);padding:9px 11px;font-size:.78rem;color:var(--oxide-ink);margin-top:2px}
   .ol-warn b{display:block;color:var(--oxide-hot);font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;font-size:.92rem;font-weight:800}
   .ol-warn a{color:var(--oxide-hot);border-bottom:1px solid currentColor}
   .ol-row{display:flex;align-items:center;gap:14px;margin-top:5px;flex-wrap:wrap}
@@ -109,7 +109,7 @@
   .paytiles{grid-template-columns:repeat(3,1fr)}
   .paytiles .shiptile{min-height:74px}
   .co-saved{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:3px solid var(--weld);
-    background:rgba(57,201,184,.07);padding:9px 13px;margin-bottom:16px;font-size:.82rem;color:#c7ccd1}
+    background:rgba(14,122,108,.07);padding:9px 13px;margin-bottom:16px;font-size:.82rem;color:var(--body-ink)}
   .co-saved button{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--oxide);border-bottom:1px solid currentColor}
   .co-paynote{font-size:.8rem;color:var(--zinc);margin-top:10px;line-height:1.5;max-width:62ch}
@@ -119,16 +119,16 @@
   .co-payback .mono{color:var(--zinc);display:block;margin-bottom:3px}
   .co-payback b{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em;display:block}
   .co-payback p{font-size:.82rem;color:var(--zinc);margin-top:5px}
-  .co-paywarn{border-left:3px solid var(--hazard);background:rgba(242,194,0,.06);padding:11px 14px;
-    font-size:.81rem;color:#c7ccd1;line-height:1.5;margin-bottom:22px;max-width:64ch}
+  .co-paywarn{border-left:3px solid var(--hazard);background:rgba(var(--oxide-rgb),.06);padding:11px 14px;
+    font-size:.81rem;color:var(--body-ink);line-height:1.5;margin-bottom:22px;max-width:64ch}
   .co-paywarn b{color:var(--hazard)}
-  .co-check{display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#c7ccd1;margin:20px 0 4px;cursor:pointer}
+  .co-check{display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:var(--body-ink);margin:20px 0 4px;cursor:pointer}
   .co-check input{width:16px;height:16px;margin-top:2px;accent-color:var(--oxide);flex-shrink:0}
 
   .co-preview{margin:26px 0}
   .co-preview pre{
     background:var(--plate);border:1px solid var(--line-hard);padding:16px;font-family:var(--mono);
-    font-size:.72rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#c7ccd1;
+    font-size:.72rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--body-ink);
     max-height:340px;overflow-y:auto;
   }
   .co-reqnote{color:var(--oxide-hot);margin-bottom:12px;letter-spacing:.1em}
@@ -189,7 +189,9 @@
     </nav>
     <div class="nav-right">
       <a class="tel" href="tel:+19525293586"><b>(952) 529-3586</b><span>Parts desk · Mon–Sat</span></a>
-      <a class="btn" href="/shop/"><span>Find My Part</span></a>
+      <button class="searchbtn" data-searchbtn type="button" aria-label="Search parts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
       <button class="cartbtn" data-cartbtn type="button" aria-label="View order">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.6 9H8L6 3H3"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
         <span class="cartn" data-cartcount hidden>0</span>

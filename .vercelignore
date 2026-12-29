@@ -44,3 +44,7 @@ assets/img/rh/manifest.json
 # If the 10.5 MB is worth reclaiming, delete the orphans from the repo in a
 # deliberate pass (they are re-downloadable via `npm run fb:images`) rather than
 # hiding them behind an ignore list that has to be kept in sync by hand.
+
+# SEO audit output (reports, JSON, screenshots) — internal working documents,
+# never part of the site.
+truckpartsandaccessories.us-audit/

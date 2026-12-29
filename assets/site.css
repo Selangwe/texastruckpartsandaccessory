@@ -1,20 +1,24 @@
 /* ==========================================================================
    TEXAS TRUCK PARTS — V2 design system
-   Plan §04: dark/steel palette, bold red/orange accent, industrial type,
-   high contrast, mobile-first. Shared by every template.
+   Light palette: white surfaces, the logo orange as the one accent, near-black
+   ink for type. Industrial type, high contrast, mobile-first. Shared by every
+   template. (Was dark/steel until Dec 2026 — the token NAMES below are kept from
+   that era so every rule that reads them flipped with the tokens; --asphalt is
+   now the white page ground and --chalk the dark ink.)
    ========================================================================== */
 
 :root{
   /* surfaces */
-  --asphalt:#0b0c0d;
-  --plate:#131517;
-  --panel:#191c1f;
-  --steel:#24282d;
-  --steel-hi:#2f353b;
+  --asphalt:#ffffff;        /* page ground */
+  --plate:#f7f7f8;          /* cards, raised blocks */
+  --panel:#fbfbfb;          /* forms, drawers */
+  --steel:#eef0f2;
+  --steel-hi:#e2e5e8;
   /* ink */
-  --chalk:#e9eaeb;
-  --zinc:#8d949c;
-  --zinc-dim:#666d74;
+  --chalk:#15181b;          /* primary ink */
+  --zinc:#596067;           /* secondary ink, 6.4:1 on white */
+  --zinc-dim:#747b83;       /* tertiary ink, 4.6:1 on white */
+  --body-ink:#3a4046;       /* long-form copy */
   /* accents.
      --oxide is the logo orange, measured off assets/img/logo.png rather than
      picked: that file is a palette PNG whose only opaque colour is #EE6400, so
@@ -27,11 +31,17 @@
   --oxide:#EE6400;          /* primary — the orange the logo is drawn in */
   --oxide-hot:#FF7A24;      /* lifted hover variant, same relationship as before */
   --oxide-rgb:238,100,0;    /* #EE6400 as channels, for rgba() tints */
-  --hazard:#f2c200;         /* savings, urgency */
-  --weld:#39c9b8;           /* verified / trust */
+  /* #EE6400 is 3.1:1 on white: fine for fills and display type, too light for
+     small text. --oxide-ink is the same hue taken down to 4.9:1 for that job. */
+  --oxide-ink:#B84A00;
+  /* Savings used to be hazard yellow, which is unreadable on white. It moves into
+     the orange family so the site stays two colours, white and orange. */
+  --hazard:#B84A00;         /* savings, urgency */
+  --weld:#0E7A6C;           /* verified / trust — darkened to read on white */
   /* lines */
-  --line:rgba(255,255,255,.09);
-  --line-hard:rgba(255,255,255,.17);
+  --line:rgba(21,24,27,.09);
+  --line-hard:rgba(21,24,27,.18);
+  --shadow:rgba(21,24,27,.22);
   /* type */
   --disp:'Big Shoulders Display',Impact,sans-serif;
   --body:'Barlow',system-ui,sans-serif;
@@ -48,7 +58,7 @@ body{
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
 body::before{ /* grain */
-  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.45;
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.12;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
   mix-blend-mode:overlay;
 }
@@ -62,7 +72,7 @@ img,svg{display:block;max-width:100%}
 .wrap{width:min(1340px,92vw);margin-inline:auto}
 .mono{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hz{background:repeating-linear-gradient(135deg,var(--hazard) 0 12px,#0b0c0d 12px 24px)}
+.hz{background:repeating-linear-gradient(135deg,var(--oxide) 0 12px,#fff 12px 24px)}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -76,14 +86,16 @@ img,svg{display:block;max-width:100%}
 .btn>*{position:relative;z-index:1}
 .btn:hover::after{transform:translateY(0)}
 .btn:hover{border-color:var(--chalk)}
+.btn:hover>*{color:#fff}
+.btn:hover>*{color:#fff}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--chalk);border-color:var(--line-hard)}
-.btn.ghost:hover>*{color:#0b0c0d}
+.btn.ghost:hover>*{color:#fff}
 .btn.lg{font-size:1.3rem;padding:17px 32px}
 .btn.block{width:100%}
 
 /* ---------- top ticker ---------- */
-.ticker{background:var(--oxide);color:#0b0c0d;overflow:hidden;border-bottom:2px solid #000;position:relative;z-index:60}
+.ticker{background:var(--oxide);color:#fff;overflow:hidden;position:relative;z-index:60}
 .ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite;
   will-change:transform;backface-visibility:hidden}
 /* pause on hover, and on touch where there is no hover to pause with */
@@ -93,7 +105,7 @@ img,svg{display:block;max-width:100%}
 @keyframes tick{to{transform:translate3d(-50%,0,0)}}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:80;background:rgba(11,12,13,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--nav-h)}
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
 .brand .star{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--chalk);transition:.35s var(--ease);flex-shrink:0}
@@ -114,10 +126,10 @@ header{position:sticky;top:0;z-index:80;background:rgba(11,12,13,.9);backdrop-fi
 .menu{display:flex;align-items:center;gap:1px}
 .menu a{
   font-family:var(--disp);font-weight:700;font-size:1.02rem;letter-spacing:.05em;
-  text-transform:uppercase;padding:9px 12px;color:#ccd1d5;position:relative;transition:color .25s;white-space:nowrap
+  text-transform:uppercase;padding:9px 12px;color:var(--chalk);position:relative;transition:color .25s;white-space:nowrap
 }
 .menu a::before{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--oxide);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.menu a:hover,.menu a[aria-current]{color:#fff}
+.menu a:hover,.menu a[aria-current]{color:var(--oxide-ink)}
 .menu a:hover::before,.menu a[aria-current]::before{transform:scaleX(1)}
 .nav-right{display:flex;align-items:center;gap:12px}
 .tel{text-align:right;line-height:1.02}
@@ -129,15 +141,15 @@ header{position:sticky;top:0;z-index:80;background:rgba(11,12,13,.9);backdrop-fi
 .burger i::before{top:-6px}.burger i::after{top:6px}
 
 /* persistent fitment bar (plan §03: "persistent in header after selection") */
-.fitbar{background:var(--steel);border-bottom:1px solid var(--line-hard);display:none}
+.fitbar{background:#fff4ec;border-bottom:1px solid var(--line-hard);display:none}
 .fitbar.on{display:block}
 .fitbar .wrap{display:flex;align-items:center;gap:14px;padding:9px 0;flex-wrap:wrap}
 .fitbar .mono{color:var(--zinc)}
 .fitbar b{font-family:var(--disp);font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase}
-.fitbar button{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oxide);border-bottom:1px solid currentColor}
+.fitbar button{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oxide-ink);border-bottom:1px solid currentColor}
 
 /* ---------- YMM finder ---------- */
-.finder{background:var(--panel);border:1px solid var(--line-hard);box-shadow:0 34px 70px -34px #000;position:relative}
+.finder{background:var(--panel);border:1px solid var(--line-hard);box-shadow:0 30px 60px -36px var(--shadow);position:relative}
 .finder-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px 13px;border-bottom:1px solid var(--line)}
 .finder-head h3{font-family:var(--disp);font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:1;letter-spacing:.02em}
 .finder-head .mono{color:var(--zinc)}
@@ -153,14 +165,14 @@ header{position:sticky;top:0;z-index:80;background:rgba(11,12,13,.9);backdrop-fi
 .field select:disabled{opacity:.38;cursor:not-allowed}
 .field::after{content:"";position:absolute;right:15px;top:54%;width:8px;height:8px;border-right:2px solid var(--oxide);border-bottom:2px solid var(--oxide);rotate:45deg;translate:0 -50%;pointer-events:none}
 .field.no-caret::after{display:none}
-.field option{background:#131517}
+.field option{background:#fff}
 .finder-out{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--weld);border-top:1px dashed var(--line-hard);padding-top:11px;min-height:18px;line-height:1.6}
 .finder-out b{color:var(--hazard);font-weight:600}
 
 /* ---------- section chrome ---------- */
 section{padding:92px 0;position:relative}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:40px;border-bottom:1px solid var(--line);padding-bottom:18px}
-.sec-head .num{font-family:var(--mono);font-size:.56rem;letter-spacing:.24em;color:var(--oxide)}
+.sec-head .num{font-family:var(--mono);font-size:.56rem;letter-spacing:.24em;color:var(--oxide-ink)}
 .sec-head h2{font-family:var(--disp);font-weight:900;font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:.86;text-transform:uppercase;letter-spacing:-.01em;margin-top:9px}
 .sec-head p{color:var(--zinc);max-width:40ch;font-size:.94rem}
 
@@ -175,14 +187,11 @@ section{padding:92px 0;position:relative}
   border:1px solid var(--line);background:var(--plate);display:flex;flex-direction:column;
   position:relative;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
 }
-.card:hover{border-color:var(--line-hard);transform:translateY(-5px);box-shadow:0 30px 50px -34px #000}
+.card:hover{border-color:var(--line-hard);transform:translateY(-5px);box-shadow:0 30px 50px -34px var(--shadow)}
 .card .thumb{
   position:relative;padding:22px;aspect-ratio:4/3;display:grid;place-items:center;
   border-bottom:1px solid var(--line);overflow:hidden;
-  background:
-    radial-gradient(circle at 50% 38%,rgba(255,255,255,.055),transparent 62%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 24px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 24px);
+  background:#fff;  /* the product shots are cut out on white */
 }
 .card .thumb svg.part{color:#6f767e;transition:color .4s var(--ease),transform .5s var(--ease);width:82%}
 .card:hover .thumb svg.part{color:var(--oxide);transform:scale(1.04)}
@@ -194,7 +203,7 @@ section{padding:92px 0;position:relative}
 .card .thumb:has(svg.part){padding:22px}
 .card .thumb::after{ /* keeps badges legible over bright photos */
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,12,13,.42),transparent 42%,transparent 78%,rgba(11,12,13,.3))
+  background:linear-gradient(180deg,rgba(21,24,27,.10),transparent 30%)
 }
 .card .thumb:has(svg.part)::after{display:none}
 .badges{position:absolute;top:9px;left:9px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;z-index:2}
@@ -202,14 +211,14 @@ section{padding:92px 0;position:relative}
   font-family:var(--mono);font-size:.47rem;letter-spacing:.14em;text-transform:uppercase;
   padding:4px 7px;font-weight:600;background:var(--steel);color:var(--chalk);
 }
-.badge.oem{background:var(--weld);color:#06231f}
-.badge.save{background:var(--hazard);color:#0b0c0d}
-.badge.new{background:var(--chalk);color:#0b0c0d}
+.badge.oem{background:var(--weld);color:#fff}
+.badge.save{background:var(--oxide);color:#fff}
+.badge.new{background:var(--chalk);color:#fff}
 .badge.dent{background:var(--steel-hi);color:var(--hazard)}
 .stock-pill{
   position:absolute;top:9px;right:9px;z-index:2;display:flex;align-items:center;gap:5px;
   font-family:var(--mono);font-size:.47rem;letter-spacing:.12em;text-transform:uppercase;
-  background:rgba(11,12,13,.82);padding:4px 8px;color:var(--weld);
+  background:rgba(255,255,255,.94);padding:4px 8px;color:var(--weld);
 }
 .stock-pill .dot{width:6px;height:6px;background:var(--weld);border-radius:50%;animation:pulse 2s infinite}
 .stock-pill.low{color:var(--hazard)}
@@ -218,7 +227,7 @@ section{padding:92px 0;position:relative}
    toward a saving; spending it on the one card someone cannot buy would advertise the
    dead end. The dot stops pulsing for the same reason — the pulse is what makes the
    in-stock pill feel live, and nothing here is live. */
-.stock-pill.out{color:var(--zinc);background:rgba(11,12,13,.9)}
+.stock-pill.out{color:var(--zinc);background:rgba(255,255,255,.94)}
 .stock-pill.out .dot{background:var(--zinc-dim);animation:none}
 /* The whole card steps back rather than the badge alone shouting. It stays legible
    and clickable — the part still has a page, specs and a phone number on it. */
@@ -229,7 +238,7 @@ section{padding:92px 0;position:relative}
 .card .sku{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;color:var(--zinc-dim)}
 .card h3{font-family:var(--disp);font-weight:800;font-size:1.28rem;text-transform:uppercase;line-height:.98;letter-spacing:.01em}
 .card h3 a:hover{color:var(--oxide)}
-.card .fit{font-size:.8rem;color:#98a0a7;line-height:1.45;flex:1}
+.card .fit{font-size:.8rem;color:var(--zinc);line-height:1.45;flex:1}
 .card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-top:1px dashed var(--line-hard);padding-top:11px;margin-top:5px}
 .card .price b{font-family:var(--disp);font-weight:900;font-size:1.75rem;letter-spacing:-.01em;line-height:.9}
 /* "Call for price" is words, not a figure — at display size it wraps and overpowers
@@ -248,11 +257,11 @@ svg.part{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 .filters h3 button{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;color:var(--oxide);text-transform:uppercase}
 .fgroup{border-bottom:1px solid var(--line);padding:14px 17px}
 .fgroup>.mono{color:var(--zinc);display:block;margin-bottom:10px}
-.check{display:flex;align-items:center;gap:9px;padding:4px 0;cursor:pointer;font-size:.86rem;color:#b8bec4;transition:color .2s}
+.check{display:flex;align-items:center;gap:9px;padding:4px 0;cursor:pointer;font-size:.86rem;color:var(--zinc);transition:color .2s}
 .check:hover{color:var(--chalk)}
 .check input{appearance:none;width:15px;height:15px;border:1px solid var(--line-hard);background:var(--asphalt);flex-shrink:0;position:relative;cursor:pointer;transition:.2s}
 .check input:checked{background:var(--oxide);border-color:var(--oxide)}
-.check input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:2px solid #0b0c0d;border-bottom:2px solid #0b0c0d;rotate:45deg}
+.check input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;rotate:45deg}
 .check .n{margin-left:auto;font-family:var(--mono);font-size:.5rem;color:var(--zinc-dim)}
 .rangewrap{padding-top:4px}
 input[type=range]{-webkit-appearance:none;width:100%;height:2px;background:var(--steel);outline:none;margin:10px 0}
@@ -286,10 +295,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--oxid
 .pdp{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
 .gallery{position:sticky;top:calc(var(--nav-h) + 16px)}
 .gal-main{
-  position:relative;border:1px solid var(--line-hard);background:
-    radial-gradient(circle at 50% 40%,rgba(255,255,255,.06),transparent 62%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 28px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 28px);
+  position:relative;border:1px solid var(--line-hard);background:#fff;
   aspect-ratio:4/3;display:grid;place-items:center;padding:44px;overflow:hidden
 }
 .gal-main svg.part{width:76%;color:var(--oxide)}
@@ -300,7 +306,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--oxid
 .thumbs button:has(img.shot){padding:0}
 .gal-main .shotlabel{position:absolute;bottom:12px;left:14px;font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;color:var(--zinc);text-transform:uppercase}
 .photo-note{
-  position:absolute;top:12px;right:12px;background:rgba(11,12,13,.85);border:1px solid var(--line-hard);
+  position:absolute;top:12px;right:12px;background:rgba(255,255,255,.94);border:1px solid var(--line-hard);
   padding:6px 9px;font-family:var(--mono);font-size:.45rem;letter-spacing:.12em;color:var(--hazard);text-transform:uppercase;max-width:52%
 }
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:7px}
@@ -320,8 +326,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--oxid
 .pricerow .now{font-family:var(--disp);font-weight:900;font-size:3.4rem;line-height:.82;letter-spacing:-.02em}
 .pricerow .now.ask{font-size:2.1rem;color:var(--hazard)}
 .pricerow .was{color:var(--zinc);text-decoration:line-through;font-size:1.05rem}
-.savetag{background:var(--hazard);color:#0b0c0d;font-family:var(--mono);font-size:.55rem;font-weight:600;letter-spacing:.12em;padding:5px 9px;text-transform:uppercase}
-.finline{display:flex;align-items:center;gap:9px;margin-top:13px;padding-top:13px;border-top:1px dashed var(--line-hard);font-size:.9rem;color:#b4bac0}
+.savetag{background:var(--oxide);color:#fff;font-family:var(--mono);font-size:.55rem;font-weight:600;letter-spacing:.12em;padding:5px 9px;text-transform:uppercase}
+.finline{display:flex;align-items:center;gap:9px;margin-top:13px;padding-top:13px;border-top:1px dashed var(--line-hard);font-size:.9rem;color:var(--zinc)}
 .finline b{font-family:var(--disp);font-size:1.5rem;color:var(--hazard);letter-spacing:.01em}
 .stockline{display:flex;align-items:center;gap:9px;margin-top:12px;font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--weld)}
 .stockline .dot{width:7px;height:7px;background:var(--weld);border-radius:50%;animation:pulse 2s infinite}
@@ -336,12 +342,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--oxid
 .spec{width:100%;border-collapse:collapse;margin-top:8px}
 .spec th,.spec td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.87rem;vertical-align:top}
 .spec th{font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;color:var(--zinc);text-transform:uppercase;width:38%;font-weight:400}
-.spec td{color:#d2d6da}
+.spec td{color:var(--chalk)}
 .tablewrap{overflow-x:auto}
 
 .block{margin-top:34px}
 .block>h2{font-family:var(--disp);font-weight:800;font-size:1.7rem;text-transform:uppercase;letter-spacing:.02em;padding-bottom:11px;border-bottom:2px solid var(--oxide);margin-bottom:14px;display:inline-block}
-.prose{color:#b9bfc5;font-size:.95rem;line-height:1.7}
+.prose{color:var(--body-ink);font-size:.95rem;line-height:1.7}
 .prose p+p{margin-top:12px}
 
 details.faq{border-bottom:1px solid var(--line)}
@@ -353,11 +359,11 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary:hover{color:var(--oxide)}
 details.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--oxide);border-bottom:2px solid var(--oxide);rotate:45deg;translate:0 -70%;transition:.3s var(--ease)}
 details.faq[open] summary::after{rotate:-135deg;translate:0 -30%}
-details.faq .a{padding:0 0 16px;color:#a8aeb4;font-size:.92rem;line-height:1.65}
+details.faq .a{padding:0 0 16px;color:var(--body-ink);font-size:.92rem;line-height:1.65}
 
 /* sticky mobile buy bar (plan §04) */
 .stickybuy{
-  position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(11,12,13,.95);backdrop-filter:blur(12px);
+  position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
   border-top:1px solid var(--line-hard);padding:10px 4vw;display:none;align-items:center;gap:12px;
   transform:translateY(100%);transition:transform .35s var(--ease)
 }
@@ -395,7 +401,7 @@ form.rfp input:focus,form.rfp textarea:focus,form.rfp select:focus{outline:none;
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:62px 0 26px;margin-top:20px}
 .fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
-footer h4{font-family:var(--mono);font-size:.53rem;letter-spacing:.2em;color:var(--oxide);text-transform:uppercase;margin-bottom:14px}
+footer h4{font-family:var(--mono);font-size:.53rem;letter-spacing:.2em;color:var(--oxide-ink);text-transform:uppercase;margin-bottom:14px}
 footer li{list-style:none;margin-bottom:8px;color:var(--zinc);font-size:.9rem}
 footer li a:hover{color:var(--chalk)}
 footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12px}
@@ -411,7 +417,7 @@ footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12p
    under border-box the padding would eat the glyph instead. */
 .paylogos{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
 .paylogos img{box-sizing:content-box;width:22px;height:22px;padding:7px 12px;
-  border:1px solid var(--line-hard);filter:invert(1) brightness(.84);opacity:.88;
+  border:1px solid var(--line-hard);opacity:.72;
   transition:opacity .2s,border-color .2s}
 .paylogos img:hover{opacity:1;border-color:var(--zinc-dim)}
 /* Snap, Acima and Progressive are lease-to-own partners, not things you tap at
@@ -424,11 +430,11 @@ footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12p
 .payfin span{border:1px solid var(--line-hard);padding:6px 11px;font-family:var(--disp);font-weight:800;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--zinc)}
 .wordmark{
   font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,12.4vw,11rem);
-  line-height:.74;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);
+  line-height:.74;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(var(--oxide-rgb),.28);
   text-align:center;user-select:none;white-space:nowrap
 }
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
-.legal p{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;color:#5c6369;text-transform:uppercase}
+.legal p{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;color:var(--zinc-dim);text-transform:uppercase}
 
 /* ---------- responsive ---------- */
 @media(max-width:1120px){
@@ -522,7 +528,7 @@ footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12p
 .cartbtn.has{border-color:var(--oxide)} /* signals a non-empty cart */
 .cartn{
   position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 3px;
-  display:grid;place-items:center;background:var(--oxide);color:#0b0c0d;
+  display:grid;place-items:center;background:var(--oxide);color:#fff;
   font-family:var(--mono);font-size:.55rem;font-weight:600;line-height:1;
 }
 .cartn[hidden]{display:none} /* cart.js toggles the hidden attribute at zero — pin the rule so the badge never reserves space */
@@ -533,13 +539,13 @@ footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12p
   transition:background .25s var(--ease),border-color .25s var(--ease)}
 .social a svg{width:18px;height:18px;fill:var(--zinc);transition:fill .25s var(--ease)}
 .social a:hover{background:var(--oxide);border-color:var(--oxide)}
-.social a:hover svg{fill:#0b0c0d}
+.social a:hover svg{fill:#fff}
 
 /* ---------- cart scrim + drawer ----------
    Scrim mirrors category.html's .scrim exactly — one interaction vocabulary
    for every slide-over on the site. z-index 96 keeps the drawer above the
    category filter drawer (95), since opening the cart should always win. */
-.cartscrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:94;opacity:0;pointer-events:none;transition:opacity .3s}
+.cartscrim{position:fixed;inset:0;background:rgba(21,24,27,.38);z-index:94;opacity:0;pointer-events:none;transition:opacity .3s}
 .cartscrim.on{opacity:1;pointer-events:auto}
 
 .cartdrawer{
@@ -579,7 +585,7 @@ footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12p
 .cl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 .cl-price b{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:.01em}
 .askbtn{border:1px solid var(--line-hard);padding:6px 11px;font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hazard);transition:.2s}
-.askbtn:hover{background:var(--hazard);color:#0b0c0d;border-color:var(--hazard)}
+.askbtn:hover{background:var(--hazard);color:#fff;border-color:var(--hazard)}
 .cl-cap{font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hazard);margin-top:6px}
 .cl-rm{display:block;margin-top:8px;font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zinc-dim);transition:color .2s}
 .cl-rm:hover{color:var(--oxide);text-decoration:underline}
@@ -614,14 +620,14 @@ footer .fbrand p{color:var(--zinc);font-size:.9rem;max-width:34ch;margin-top:12p
 .chatbub{
   position:relative;height:56px;display:inline-flex;align-items:center;gap:9px;padding:0 20px;
   background:#25D366;color:#06230f;font-family:var(--disp);font-weight:800;font-size:1.05rem;
-  letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 30px -10px rgba(0,0,0,.8);
+  letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 30px -10px var(--shadow);
   transition:transform .25s var(--ease);
 }
 .chatbub:hover{transform:translateY(-2px)}
 .chatbub .waico{width:24px;height:24px}
 .chatpanel{
   position:absolute;bottom:calc(100% + 12px);right:0;width:min(320px,calc(100vw - 40px));
-  background:var(--panel);border:1px solid var(--line-hard);box-shadow:0 34px 70px -34px #000;
+  background:var(--panel);border:1px solid var(--line-hard);box-shadow:0 30px 60px -36px var(--shadow);
   opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden;
   transition:opacity .3s var(--ease),transform .3s var(--ease);
 }
@@ -651,7 +657,7 @@ body.noscroll{overflow:hidden}
    badges/stock-pill, which already own the top corners at z-index 2 */
 .cardadd{
   position:absolute;right:9px;bottom:9px;z-index:2;width:40px;height:40px;
-  display:grid;place-items:center;background:var(--oxide);color:#0b0c0d;
+  display:grid;place-items:center;background:var(--oxide);color:#fff;
   opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s;
 }
 .cardadd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -671,4 +677,69 @@ body.noscroll{overflow:hidden}
 }
 @media(hover:none){
   .cardadd{opacity:1;transform:none} /* no hover state on touch, so the add button is always reachable */
+}
+
+/* ==========================================================================
+   HEADER SEARCH
+   The parts search moved out of the homepage hero into the header of every
+   page. [data-searchbtn] is in each page's markup; the panel itself is built by
+   site.js headerSearch() and drops down under the nav row, inside the sticky
+   header, so it stays attached to the icon that opened it while scrolling.
+   ========================================================================== */
+.searchbtn{width:44px;height:44px;border:1px solid var(--line-hard);display:grid;place-items:center;flex-shrink:0;
+  color:var(--chalk);transition:border-color .2s,background .2s,color .2s}
+.searchbtn svg{width:20px;height:20px;stroke-linecap:round}
+.searchbtn:hover{border-color:var(--oxide);color:var(--oxide-ink)}
+.searchbtn.on{background:var(--oxide);border-color:var(--oxide);color:#fff}
+
+.hsearch{border-top:1px solid var(--line);background:#fff;box-shadow:0 24px 40px -30px var(--shadow);
+  max-height:calc(100vh - var(--nav-h));overflow-y:auto}
+.hsearch[hidden]{display:none}
+.hsearch-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:24px 0 28px;
+  animation:hsdrop .28s var(--ease)}
+@keyframes hsdrop{from{opacity:0;transform:translateY(-8px)}}
+.hs-q>label{display:block;color:var(--oxide-ink);margin-bottom:10px}
+.hs-row{display:flex;gap:8px}
+.hs-row input{flex:1;min-width:0;border:2px solid var(--line-hard);background:#fff;padding:13px 15px;
+  font-family:var(--body);font-size:1.02rem;transition:border-color .2s,box-shadow .2s}
+.hs-row input:focus{outline:none;border-color:var(--oxide);box-shadow:0 0 0 3px rgba(var(--oxide-rgb),.18)}
+.hs-res{list-style:none;margin-top:10px}
+.hs-res li{border-bottom:1px solid var(--line)}
+.hs-res a{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;font-size:.9rem;transition:color .2s}
+.hs-res a:hover,.hs-res a:focus-visible{color:var(--oxide-ink)}
+.hs-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-price{font-family:var(--disp);font-weight:800;font-size:1.1rem;flex-shrink:0}
+.hs-none{padding:12px 2px;color:var(--zinc);font-size:.88rem}
+.hs-all a{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oxide-ink)}
+.hs-fit{box-shadow:none}
+.hs-fit .finder-head h3{font-size:1.3rem}
+.hs-close{position:absolute;top:6px;right:-4px;width:40px;height:40px;font-size:1.6rem;line-height:1;color:var(--zinc)}
+.hs-close:hover{color:var(--chalk)}
+@media(max-width:900px){
+  .hsearch-in{grid-template-columns:1fr;gap:20px;padding:44px 0 22px}
+  .hs-close{top:4px}
+}
+@media(max-width:420px){
+  .hs-row{flex-direction:column}
+}
+/* The search icon is a fourth control in the phone header (brand, search, cart,
+   menu). At 44px with 12px gaps the row ran ~23px past a 358px viewport and pushed
+   the burger off-screen, so on narrow phones the gaps close up and the three
+   square controls drop to 40px — still clear of the 24px minimum target size. */
+@media(max-width:480px){
+  .nav{gap:10px}
+  .nav-right{gap:6px}
+  .searchbtn,.cartbtn,.burger{width:40px;height:40px}
+  .brand{gap:8px}
+  .brand .star{width:36px;height:36px}
+}
+/* Below 400px the tracked-out "Sugar Land · Est. 2019" line is the widest thing in
+   the brand block (~155px at .26em tracking) and is what tipped the row over on
+   320–375px phones. The lockup carries the name; the location is in the ticker. */
+@media(max-width:400px){
+  .brand small{display:none}
+}
+@media(max-width:340px){
+  .nav{gap:6px}
+  .nav-right{gap:4px}
 }

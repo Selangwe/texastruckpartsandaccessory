@@ -1,0 +1,223 @@
+{
+  "summary": {
+    "health_score": 56,
+    "business_type": "E-commerce + local (hybrid)",
+    "top_findings": [
+      "553/557 URLs client-rendered",
+      "Placeholder reviews on homepage",
+      "No Google Business Profile",
+      "Returns page missing",
+      "Live canonical placeholder (fixed locally, not deployed)"
+    ],
+    "quick_wins": [
+      "Deploy working copy",
+      "Remove placeholder reviews",
+      "Service-area line + map embed",
+      "Rename Facebook page, link eBay store, add GBP",
+      "Shorter product title template"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 60,
+      "what_works": [
+        "Single-hop redirects",
+        "robots + sitemap valid",
+        "Sitemap submitted in GSC"
+      ],
+      "findings": [
+        {
+          "title": "Client-side rendering of product/category pages",
+          "severity": "Critical",
+          "description": "Client-side rendering of product/category pages",
+          "recommendation": "Prerender at build time"
+        },
+        {
+          "title": "1 MB render-blocking products.js",
+          "severity": "High",
+          "description": "1 MB render-blocking products.js",
+          "recommendation": "defer + per-page data"
+        },
+        {
+          "title": "No sitemap lastmod",
+          "severity": "Medium",
+          "description": "No sitemap lastmod",
+          "recommendation": "Add real lastmod"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 45,
+      "what_works": [
+        "Detailed fitment data"
+      ],
+      "findings": [
+        {
+          "title": "Placeholder Verified buyer reviews",
+          "severity": "Critical",
+          "description": "Placeholder Verified buyer reviews",
+          "recommendation": "Remove or use real reviews"
+        },
+        {
+          "title": "Missing About/Shipping/Returns pages",
+          "severity": "High",
+          "description": "Missing About/Shipping/Returns pages",
+          "recommendation": "Publish them"
+        },
+        {
+          "title": "Thin product and category copy",
+          "severity": "High",
+          "description": "Thin product and category copy",
+          "recommendation": "Unique intros"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 55,
+      "what_works": [
+        "Static homepage head",
+        "Single H1"
+      ],
+      "findings": [
+        {
+          "title": "Product titles avg 96 chars",
+          "severity": "High",
+          "description": "Product titles avg 96 chars",
+          "recommendation": "New title template"
+        },
+        {
+          "title": "Meta descriptions are raw feed slices",
+          "severity": "High",
+          "description": "Meta descriptions are raw feed slices",
+          "recommendation": "New template"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 70,
+      "what_works": [
+        "AutoPartsStore, Product, Breadcrumb, WebSite"
+      ],
+      "findings": [
+        {
+          "title": "JSON-LD only after JS",
+          "severity": "High",
+          "description": "JSON-LD only after JS",
+          "recommendation": "Emit in prerendered HTML"
+        },
+        {
+          "title": "Shipping/returns markup without policy page",
+          "severity": "High",
+          "description": "Shipping/returns markup without policy page",
+          "recommendation": "Publish policy, align markup"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 60,
+      "what_works": [
+        "LCP preload gated by viewport",
+        "Immutable asset caching"
+      ],
+      "findings": [
+        {
+          "title": "No field data",
+          "severity": "Medium",
+          "description": "No field data",
+          "recommendation": "Watch GSC CWV report"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 45,
+      "what_works": [
+        "Fitment in JSON-LD"
+      ],
+      "findings": [
+        {
+          "title": "AI crawlers see empty shell",
+          "severity": "High",
+          "description": "AI crawlers see empty shell",
+          "recommendation": "Prerender"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 75,
+      "what_works": [
+        "Alt, srcset, lazy, dimensions"
+      ],
+      "findings": [
+        {
+          "title": "872 main photos <800px",
+          "severity": "Medium",
+          "description": "872 main photos <800px",
+          "recommendation": "Re-export at 1200px"
+        },
+        {
+          "title": "JPEG only",
+          "severity": "Medium",
+          "description": "JPEG only",
+          "recommendation": "WebP in pipeline (~16%)"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Deploy working copy",
+          "Prerender product/category pages",
+          "Remove placeholder reviews",
+          "Verify GBP",
+          "Publish returns & shipping pages"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Title/meta templates",
+          "Shipping markup",
+          "Local NAP + map",
+          "Category intros",
+          "Hub page from brief"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Citations",
+          "Dealer-locator links",
+          "Merchant Center feed",
+          "Unique product copy",
+          "Image re-export/WebP"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "GSC weekly",
+          "Re-audit after Phase 1",
+          "/seo setup + Moz/Bing keys"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}
