@@ -32,7 +32,7 @@ The live site still serves the older template: raw `<title>Product | Texas Truck
 2. **High — no returns/shipping policy page.** Product markup and copy reference
    `/return-warranty-claims-policy/`, which does not exist. Merchant Center requires a reachable returns page
    that matches `hasMerchantReturnPolicy` (30 days, who pays return freight, refund type).
-3. **High — shipping claim vs feed.** Markup says free shipping to all of the US; the feed text says
+3. **High — shipping claim vs feed.** *(AK/HI exclusion added to markup 2026-12-29; residential freight still open.)* Markup says free shipping to all of the US; the feed text says
    "free commercial shipping … residential extra on large items" and the site says "lower 48".
    Make the markup match the policy (lower-48 `addressRegion` list, or a non-zero residential rate for freight items).
 4. **High — product title template.** `[Years] [Make] [Model] [Part] – [Colour] | Texas Truck Parts`, ≤ 60 chars where

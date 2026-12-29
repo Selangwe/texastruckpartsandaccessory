@@ -516,12 +516,17 @@
       /* Inline, not {"@id":"/#store"}: Google does not resolve an @id defined on
          a different page, so the reference resolved to nothing here. */
       "seller":{"@type":"Organization","name":"Texas Truck Parts","url":SITE+"/"},
-      "shippingDetails":{"@type":"OfferShippingDetails",
+      /* Free shipping is "lower 48" everywhere on the site, so the markup has to
+         say Alaska and Hawaii are not covered. A bare addressCountry "US" claimed
+         free delivery to both, which Merchant Center checks against the policy. */
+      "shippingDetails":[{"@type":"OfferShippingDetails",
         "shippingRate":{"@type":"MonetaryAmount","value":0,"currency":"USD"},
         "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"},
         "deliveryTime":{"@type":"ShippingDeliveryTime",
           "handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},
           "transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":6,"unitCode":"DAY"}}},
+        {"@type":"OfferShippingDetails","doesNotShip":true,
+        "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":["AK","HI"]}}],
       /* Mirrors the 30-day fitment guarantee stated in the FAQ block below and on
          /return-warranty-claims-policy/. Keep the three in sync. */
       "hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy",

@@ -378,12 +378,12 @@
     ld({
       "@context":"https://schema.org","@type":"CollectionPage",
       "@id":canonical,"url":canonical,"name":h1,"description":desc,
-      "isPartOf":{"@type":"WebSite","name":"Texas Truck Parts","url":SITE+"/"},
+      "isPartOf":{"@type":"WebSite","@id":SITE+"/#website","name":"Texas Truck Parts","url":SITE+"/"},
       "about":{"@id":SITE+"/#store"},
       "mainEntity":{
         "@type":"ItemList",
         "numberOfItems":listed.length,
-        "itemListOrder":"https://schema.org/ItemListOrderDescending",
+        "itemListOrder":"https://schema.org/ItemListUnordered",
         "itemListElement":listed.slice(0,30).map(function(p,i){
           /* TTP.productUrl, never p.url — p.url is the scraped third-party
              permalink from data/store-products.json. See assets/config.js. */
