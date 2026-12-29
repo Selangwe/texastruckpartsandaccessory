@@ -72,7 +72,7 @@ TTP.CONTACT = {
   phoneDisplay: "(952) 529-3586",
 
   /* First address is the default button; add a second to render an alternate. */
-  emails: ["support@truckpartsandaccessories.us"],
+  emails: ["Support.ranchhand@gmail.com"],
 
   /* Optional dedicated pricing line. Every product now carries a price, so nothing
      renders "Call for price" any more and the CTAs that used this are down to the
